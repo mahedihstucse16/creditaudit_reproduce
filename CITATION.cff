@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "credaudit: An audit battery for machine-learning evaluation pipelines"
+version: 1.2.0
+doi: 10.5281/zenodo.24105887
+license: MIT
+type: software
+authors:
+  - family-names: "Hassan"
+    given-names: "Md. Mahedi"
+  - family-names: "Sadi"
+    given-names: "A. H. M. Saifullah"
+  - family-names: "Jamil"
+    given-names: "Md Hossain"
+  - family-names: "Al Rian"
+    given-names: "Abdullah"
+  - family-names: "Hossen"
+    given-names: "Arif"
+  - family-names: "Sayeed"
+    given-names: "Md Shohel"
+keywords: [data leakage, reproducibility, class imbalance, static analysis, model evaluation]

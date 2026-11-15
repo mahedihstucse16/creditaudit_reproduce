@@ -1,0 +1,34 @@
+{
+ "title": "credaudit: An audit battery for machine-learning evaluation pipelines",
+ "version": "1.2.0",
+ "upload_type": "software",
+ "license": "MIT",
+ "creators": [
+  {
+   "name": "Hassan, Md. Mahedi"
+  },
+  {
+   "name": "Sadi, A. H. M. Saifullah"
+  },
+  {
+   "name": "Jamil, Md Hossain"
+  },
+  {
+   "name": "Al Rian, Abdullah"
+  },
+  {
+   "name": "Hossen, Arif"
+  },
+  {
+   "name": "Sayeed, Md Shohel"
+  }
+ ],
+ "description": "Software, labelled corpus, results and notebooks for the article \"Auditing machine-learning evaluation pipelines for resampling leakage from data, code and published results\".",
+ "keywords": [
+  "data leakage",
+  "reproducibility",
+  "class imbalance",
+  "static analysis",
+  "model evaluation"
+ ]
+}

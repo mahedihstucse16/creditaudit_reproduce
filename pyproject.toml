@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credaudit"
+version = "1.2.0"
+description = "An audit battery for machine-learning evaluation pipelines: leakage, degenerate labels and evaluation artefacts"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Md. Mahedi Hassan"}, {name = "A. H. M. Saifullah Sadi"}, {name = "Md Hossain Jamil"},
+  {name = "Abdullah Al Rian"}, {name = "Arif Hossen"}, {name = "Md Shohel Sayeed"},
+]
+dependencies = ["numpy>=1.24", "pandas>=1.5", "scikit-learn>=1.2"]
+keywords = ["data leakage", "reproducibility", "class imbalance", "static analysis", "model evaluation"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License",
+               "Topic :: Scientific/Engineering :: Artificial Intelligence"]
+
+[project.scripts]
+credaudit = "credaudit.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
