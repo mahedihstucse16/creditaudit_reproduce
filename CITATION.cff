@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "credaudit: An audit battery for machine-learning evaluation pipelines"
 version: 1.2.0
-doi: 10.5281/zenodo.24105887
+doi: 10.5281/zenodo.24242613
 license: MIT
 type: software
 authors:
