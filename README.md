@@ -64,8 +64,19 @@ their sources and verified against the recorded checksums.
 
 Code, notebooks and figures: MIT (`LICENSE`). Datasets: their own terms (`data/DATASETS.md`).
 
-## Head-to-head tool comparison (pending)
+## Head-to-head tool comparison
 
-`notebooks/tool_comparison.ipynb` runs Deepchecks (`TrainTestSamplesMix`), mlscorecheck and the
-static analyser of Yang et al. (2022) on exactly the inputs our checks were scored on, in Google
-Colab, where those packages can be installed. Its results are not yet part of the article.
+Reported in the article (Results, and Supplementary Note "Comparison with published tools").
+
+- **Deepchecks.** `notebooks/deepchecks_only.ipynb` runs Deepchecks 0.19.1 `TrainTestSamplesMix`
+  and the copy and interpolation tests on the 800 planted-leak partitions, in Google Colab, in
+  about a minute. Deepchecks 0.19.1 still refers to NumPy aliases removed in NumPy 2.0
+  (`np.Inf`, `np.NaN`, `np.NINF`); the notebook restores them under their old names, with the
+  same values, before the run. Results: `results/results_s2/deepchecks_rows.csv` and
+  `deepchecks_meta.json`.
+- **mlscorecheck.** `experiments/run_toolcmp_tables.py` runs mlscorecheck 1.0.3 (on accuracy
+  and kappa, and on accuracy, sensitivity and specificity) and the table test on the same
+  partitions. Results: `results/results_s2/toolcmp_tables.json` and `toolcmp_tables_runs.csv`.
+- `notebooks/tool_comparison.ipynb` runs everything at once, including the static analyser of
+  Yang et al. (2022). It trains six models per partition and takes many hours on free Colab;
+  the analyser comparison is not part of the article.

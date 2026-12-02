@@ -1,0 +1,375 @@
+%% Machine Learning with Applications -- manuscript source.
+%% Built by build.py from this template: every @@token@@ is a number read from a
+%% result file, so no figure in the text is typed by hand.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{adjustbox}
+\usepackage{placeins}
+\usepackage{float}
+%% Compile with pdfLaTeX (intended). The guard below also lets XeLaTeX or LuaLaTeX
+%% produce the same document, in case an online editor defaults to one of them.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+  \usepackage{cmap}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  \usepackage{mathptmx}
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Termes}
+\fi
+\usepackage{lineno}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsthm}
+\newtheorem{observation}{Observation}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\cc}[1]{\texttt{#1}}
+\setlength{\tabcolsep}{4pt}
+
+\journal{Machine Learning with Applications}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Auditing machine-learning evaluation pipelines for resampling leakage from data, code and published results}
+
+@@AUTHORS@@
+
+\begin{abstract}
+@@ABSTRACT@@
+\end{abstract}
+
+\begin{keyword}
+@@KEYWORDS@@
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+%% ===================================================================== 1
+\section{Introduction}\label{sec:intro}
+
+A reported accuracy is a claim about a model, but it is produced by a pipeline: the order in which data are resampled, transformed and partitioned, the dataset chosen, and the baseline the number is compared with. When the pipeline is wrong the number is wrong, and nothing in the number says so. \citet{kapoor} found leakage in at least 294 papers across 17 fields, and the errors they catalogue share a property that makes them hard to see: they produce results that are high, internally consistent and reproducible by anyone who repeats the same pipeline. Reviewing a manuscript does not catch them, because a reviewer has the results table and rarely the code.
+
+Imbalanced tabular classification is especially exposed. The standard remedy for imbalance is to resample, and the most common error in resampling is to do it before the data are partitioned, so that copies or interpolations of training rows reach the evaluation set \citep{santos,vandewiele}. The error is documented; what is missing is a way to detect it routinely, from whatever artefact a reader actually has. Existing tools each see one artefact. Deepchecks \citep{chorev} compares a training and a test frame; mlscorecheck \citep{fazekas} tests whether reported scores are numerically attainable; static analysers read notebook source \citep{yang,subotic,truong}. None asks whether a label is a short rule of the features, none sees the interpolated rows that synthetic oversamplers leave, and none can be run when all a reader has is a two-column table of accuracy and Cohen's kappa.
+
+This paper presents an audit battery that runs on all of these artefacts, evaluates it against injected ground truth, and reports where it fails. The checks are deliberately simple: each is a closed-form test or a linear- or near-linear-time algorithm, cheap enough to run by default on every fold of every experiment. Their value lies in coverage and in a precise statement of what each can and cannot see. We make four contributions.
+
+\begin{enumerate}
+\item \textbf{Two new detectors of pre-split resampling} (Section~\ref{sec:battery}). D2b detects rows that synthetic oversamplers interpolate between training rows, which leave no duplicate for hashing to find. D3s reads Python source and notebooks and follows resampled and pre-fitted data to the call that partitions them. They sit in a battery of nine checks over six kinds of artefact (datasets, train--test partitions, fitted estimators, scripts and notebooks, published results tables and experimental designs); the remaining checks are simpler utilities that complete its coverage.
+\item \textbf{A test of the evaluation partition from a results table alone} (Section~\ref{sec:d5}). On a balanced partition Cohen's kappa equals $2a-1$ exactly. We give the closed-form deviation from the identity, show that it vanishes as accuracy approaches one, so that the naive test raises false alarms on accurate models, and turn this into a power-aware test that abstains when a row cannot carry evidence. On @@D5SIM_TABLES@@ simulated tables, and again on fresh seeds and unseen table shapes, the power-aware test raised no false alarm. Where a table also reports sensitivity and specificity, a variant identifies the positive rate of the partition actually scored, which resolves the one case the kappa identity cannot.
+\item \textbf{An evaluation against injected ground truth on @@N_DATASETS@@ public datasets} (Section~\ref{sec:eval}) from @@DOMAIN_PHRASE@@, with Wilson intervals on every rate, a labelled corpus of @@D3S_FILES@@ scripts and notebooks for the static check, @@TOOLCMP_SENTENCE@@ @@WILD_SENTENCE@@ and a measured map of the leaks the battery misses: temporal leakage, noisy post-outcome features, near-duplicates and label rules outside the reach of a shallow tree.
+\item \textbf{A credit-scoring case study} (Section~\ref{sec:case}) in which the battery recovers, without guidance, the four-term rule that generates the labels of a widely used 24,000-row synthetic loan dataset, measures the inflation that pre-split resampling causes on two real credit datasets, and shows that a single attribute matches the best of thirteen classifiers on one of them.
+\end{enumerate}
+
+Section~\ref{sec:related} places the battery among existing tools. Section~\ref{sec:discussion} discusses its limits and Section~\ref{sec:conclusion} concludes. The software, the benchmark corpus and every result file are openly available; see the Data availability statement.
+
+%% ===================================================================== 2
+\section{Related work}\label{sec:related}
+
+\subsection{Leakage and evaluation error}
+
+\citet{kaufman} formalised leakage as the use, at training or evaluation time, of information that would not be available when the model is deployed, and gave the first systematic treatment of its detection. \citet{kapoor} organised the forms it takes into a taxonomy that runs from the absence of a clean test set to non-independence between training and test samples and the use of features that are proxies for the outcome, and documented its prevalence. Field-specific studies have since measured its effect: in connectome-based prediction, feature selection on the full dataset and repeated subjects inflated performance substantially \citep{rosenblatt}, and \citet{whalen} describe the same mechanisms in genomics. Related critiques address selection bias from model selection that is not nested inside the evaluation \citep{varma,cawley}, the underestimation of variance in cross-validated estimates \citep{varoquaux,bouthillier}, and structured data in which a random split is itself the leak \citep{roberts}. Surveys of the reproducibility of machine-learning research point the same way \citep{gundersen,pineau}, and the consensus recommendations of \citet{reforms} and the practitioner guidance of \citet{lones} codify the resulting rules. Checklists, though, rely on the author's diligence; the battery here is an attempt to make some of their items executable.
+
+\subsection{Resampling and evaluation}
+
+SMOTE \citep{smote} and its descendants, ADASYN \citep{adasyn} and combinations with Tomek-link cleaning \citep{tomek,batista} among them, are the default response to imbalance, and the imbalanced-learn library \citep{imblearn} makes them one line of code. Two lines of work bear on how they are evaluated. The first concerns ordering. \citet{blagus} showed that oversampling before cross-validation biases the estimates and found the error in published biomedical studies, and \citet{santos} showed that it produces over-optimistic estimates and overfitting, because synthetic samples in a validation fold are generated from neighbours in the training folds. \citet{vandewiele} traced the near-perfect results reported for predicting preterm birth from electrohysterogram recordings to this error, and showed that the performance attainable once it is corrected is far lower. The second concerns whether resampling helps at all. In clinical risk prediction, \citet{goorbergh} and \citet{carriero} found that resampling miscalibrates models without improving discrimination, and \citet{elor} found that for strong classifiers with a tuned decision threshold, balancing brings little or no improvement. Both lines motivate the checks here, which do not ask whether resampling should be used but whether, where it was used, it reached the evaluation data.
+
+\subsection{Tools for auditing data, models and reported results}
+
+Data-validation systems such as TensorFlow Data Validation \citep{breck} and Deequ \citep{schelter} check schema, distributions and constraints in production pipelines, but are not designed to compare a training and an evaluation partition for contamination. Deepchecks \citep{chorev} does compare them: its \cc{TrainTestSamplesMix} check reports the fraction of test rows that occur in training, which is the published counterpart of D2. It compares rows by exact match, so it shares D2's blindness to interpolated rows. Score-consistency testing, introduced by \citet{fazekas} and implemented in mlscorecheck \citep{mlscorecheck}, determines whether a set of reported scores can be produced by any confusion matrix compatible with the stated test set. It is more general than D5 and needs more: sensitivity and specificity as well as accuracy, and the test-set counts. D5 needs only accuracy and kappa, and its finding is specific, because it identifies a balanced evaluation partition rather than a generic inconsistency. Static analysis of notebooks for leakage was introduced by \citet{yang}, whose analyser uses a Datalog encoding of data flow to detect overlap, multi-test and pre-processing leakage, the framework of \citet{subotic} supports similar analyses, and LeakageDetector \citep{truong} brings such detection into the notebook editor. D3s addresses a subset of the same problem with a lighter, dependency-free analysis aimed at resampling@@TC_REL@@.
+
+Table~\ref{tab:tools} sets out what each of these tools needs as input and what it reports.
+
+@@TABLE_TOOLS@@
+
+To our knowledge no existing tool tests whether a label is a short rule of the features, detects interpolated rather than copied leakage, tests a results table against the composition of its evaluation partition, or checks whether a planned set of significance tests can reach significance at all. These are the gaps the battery fills, and the evaluation in Section~\ref{sec:eval} is designed to show how well.
+
+%% ===================================================================== 3
+\section{The audit battery}\label{sec:battery}
+
+\subsection{What is audited}
+
+The battery is organised by the artefact each check needs, because what a reader can inspect varies: a reviewer has a results table, a replicator has the code, an author has everything. Figure~\ref{fig:overview} shows the six kinds of artefact and the checks that apply to each, and Table~\ref{tab:checks} gives every check's method, cost and the condition under which it reports a critical finding. Each check returns one of three severities with the evidence behind it, so a finding can be pasted into a review or an appendix as it stands.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/Figure_1.pdf}
+\caption{\textbf{The battery by artefact.} Each check needs one kind of artefact. Only D5 runs on a published results table, so it is the only check available to a reader with no access to data or code.}
+\label{fig:overview}
+\end{figure}
+
+@@TABLE_CHECKS@@
+
+\subsection{Checks on a dataset}
+
+\textbf{D1, rule-generated label.} A label that is an exact function of a few attributes makes any flexible learner look excellent and carries no information about the task the dataset is meant to represent. D1 fits decision trees of increasing depth, up to six, on 80\% of the data. It reports critical if a tree fits the training partition with every leaf pure and still reaches 0.95 on the held-out 20\%, or if a tree of depth at most four reaches 0.995 on the held-out data; it warns above 0.98. The first criterion is the direct signature of a deterministic label, with the held-out bar guarding against a deep tree that merely memorises; it exists because the second alone is too strict on small data, where a held-out partition of a hundred rows passes 0.995 only with no error at all. When D1 fires it extracts the rule as the disjunction of the conjunctions leading to positive leaves. An axis-aligned split cannot express a quotient of two attributes, so before fitting D1 appends pairwise ratios of the numeric attributes, capped at 60. Without this, the rule recovered in Section~\ref{sec:lar} would be invisible: its ratio term is exactly what a raw-attribute tree cannot represent.
+
+\textbf{D4, trivial baselines (utility).} D4 reports the majority-class rate and the accuracy of the best rule on a single attribute, chosen from every level of each low-cardinality attribute and 19 quantile thresholds of each numeric one. It is informational and never raises a critical finding. Its purpose is to put next to every model result the number that model has to beat.
+
+\textbf{D7, schema overlap (utility).} A claim of transfer between datasets presupposes a shared feature space. D7 intersects attribute names pairwise after normalising them, so that \cc{CreditHistory} and \cc{credit\_history} match, and reports critical when a pair shares none, in which case any transfer result is a property of whatever alignment was chosen rather than of the data. A shared name is necessary for transfer, not sufficient: D7 lists the matches so that a reader can check, from the data dictionaries, that they are coded alike.
+
+\subsection{Checks on partitions}
+
+\textbf{D2, exact overlap.} D2 hashes each row with a 64-bit BLAKE2b digest of its bytes and counts evaluation rows whose digest occurs in the training partition, in expected time $O(nd)$. More than 1\% duplicated is critical. Random oversampling before the split leaves exactly this signature. Data with discrete attributes repeat rows legitimately, and for them D2 takes the source dataset and counts copies that the source does not contain (Section~\ref{sec:patterns}).
+
+\textbf{D2b, interpolated rows.} SMOTE, ADASYN and SMOTE-Tomek create a row $x_i + \lambda (x_j - x_i)$, $\lambda \in [0,1]$, between two rows of the same class. If this happens before the split, a synthetic evaluation row lies on the segment between two training rows, yet it is never a copy of either, so D2 finds nothing. D2b tests the geometry directly. For each evaluation row $v$ it takes the $k = 10$ nearest training rows of the same class and, for each pair $(A, B)$ of them, computes
+\begin{equation}
+t = \frac{(v - A)\cdot(B - A)}{\lVert B - A \rVert^{2}}, \qquad
+r = \bigl\lVert v - A - t\,(B - A) \bigr\rVert ,
+\label{eq:segment}
+\end{equation}
+counting $v$ as interpolated if $0 \le t \le 1$ and $r \le \tau \lVert B - A \rVert$ for some pair, with $\tau = 10^{-6}$. The tolerance is relative to the segment length, so it means the same thing at any scale. Rows that are exact copies are excluded, which makes D2 and D2b disjoint: D2 answers for copies, D2b for interpolations. More than 1\% interpolated is critical. The cost is $O(n k^{2} d)$ after a nearest-neighbour search; the implementation evaluates all pairs for a batch of rows at once. Two variants of the leak change the geometry. SMOTE-NC interpolates only continuous attributes and copies categorical ones from the neighbours, so D2b can be restricted to the continuous columns; and a non-affine transformation applied after resampling, such as a quantile or logarithmic map, moves synthetic rows off their segments. Section~\ref{sec:patterns} measures both, and Section~\ref{sec:runtime} the choice of $\tau$.
+
+\subsection{Checks on a pipeline}
+
+\textbf{D3, pipeline order in a fitted object.} D3 walks the graph of a fitted scikit-learn estimator, including pipelines, ensembles and meta-estimators, and reports critical if it finds a resampler that is not enclosed in a pipeline, which means it was applied outside the cross-validation loop.
+
+\textbf{D3s, pipeline order in source code.} The commonest form of the error is written in a script, before any estimator exists, and D3 cannot see it. D3s reads Python source or a notebook and performs an intraprocedural data-flow analysis over the statements in program order. Values produced by a resampling call (\cc{fit\_resample}, its predecessor \cc{fit\_sample}, \cc{sklearn.utils.resample} with replacement, \cc{DataFrame.sample} with replacement) are tagged as resampled. Values produced by a transformer fitted on whatever it was given are tagged as pre-fitted, and as label-fitted if the transformer received the label and is not one that ignores it. Tags propagate through assignments, container writes, loops and the return values of helper functions. A finding is raised when a tagged value reaches a call that partitions data for evaluation: \cc{train\_test\_split}, the cross-validation functions, a splitter's \cc{split} method, or the \cc{fit} of a cross-validated search. Resampled or label-fitted data reaching such a call is critical, as is rebalancing a test partition; unsupervised pre-fitting reaching it is a warning. Fitting a label or one-hot encoder on all the data is not flagged, because it leaks nothing a model can use, and neither is bootstrapping a test set to put an interval on a metric. The analysis is not interprocedural beyond one level of helper function and does not follow data through files, dynamic attribute access or class methods; Section~\ref{sec:d3s} measures what this costs.
+
+\subsection{A check on a results table}\label{sec:d5}
+
+A reviewer usually has only a table. The following identity makes one form of the error visible in it. Let a classifier be scored on a binary evaluation partition whose positive rate is $\pi$, let it predict positive for a fraction $q$ of that partition, and let $a$ be its accuracy and $\kappa$ Cohen's kappa \citep{cohen}. Chance agreement is
+\begin{equation}
+p_e = \pi q + (1 - \pi)(1 - q) = \tfrac{1}{2} + (2\pi - 1)\bigl(q - \tfrac{1}{2}\bigr).
+\label{eq:pe}
+\end{equation}
+
+\begin{observation}\label{obs:kappa}
+If $\pi = 1/2$, then $\kappa = 2a - 1$ for every $q$.
+\end{observation}
+
+\begin{proposition}\label{prop:dev}
+In general the deviation $\delta = \kappa - (2a - 1)$ is
+\begin{equation}
+\delta = \frac{(1 - a)(1 - 2 p_e)}{1 - p_e} = -\frac{2(1 - a)(2\pi - 1)\bigl(q - \tfrac{1}{2}\bigr)}{1 - p_e} .
+\label{eq:delta}
+\end{equation}
+\end{proposition}
+
+Proofs are in \ref{app:proofs}. We verified Eq.~(\ref{eq:delta}) numerically on @@PROP_N@@ random feasible configurations of $(\pi, q, a)$; the largest discrepancy from a directly computed kappa was @@PROP_ERR@@.
+
+\begin{corollary}[when the identity misleads]\label{cor:fp}
+$\delta = 0$ exactly if and only if $\pi = 1/2$, $q = 1/2$ or $a = 1$. More consequentially, $|\delta| \le (1 - a)\,|1 - 2p_e| / (1 - p_e)$ shrinks in proportion to the error rate $1 - a$, so a sufficiently accurate classifier satisfies the identity within rounding on any partition.
+\end{corollary}
+
+Observation~\ref{obs:kappa} is elementary, and score-consistency testing \citep{fazekas} subsumes it as a special case; the dependence of kappa on class balance that it exploits is also why kappa is a poor performance measure \citep{delgado}. Its use here rests on what Corollary~\ref{cor:fp} adds. Journals print accuracy and kappa to two decimals, so a row can only be said to satisfy the identity within a tolerance $\epsilon$, which we set to 0.025. A row whose deviation under the partition the paper describes would itself be smaller than $\epsilon$ satisfies the identity whether or not its partition was balanced, and is no evidence of anything. A test that counts such rows will flag every accurate model, and Section~\ref{sec:d5eval} shows that it does.
+
+D5 therefore takes, besides the table, the positive rate $\pi_0$ that the paper reports for its data. For each row it computes the deviation that the row would show if it had been scored on a partition with that rate, taking $q = \pi_0$, which is what a calibrated classifier predicts. A classifier trained on rebalanced data predicts closer to balance than that, and an accuracy-maximising one may favour the majority class; Section~\ref{sec:d5eval} measures D5 under both. It counts the row as informative only if that expected deviation exceeds $1.5\epsilon$:
+\begin{equation}
+\bigl|\delta(a_i, \pi_0, \pi_0)\bigr| > 1.5\,\epsilon .
+\label{eq:informative}
+\end{equation}
+D5 reports critical when at least 80\% of the informative rows satisfy $|\kappa_i - (2a_i - 1)| \le \epsilon$, and returns an explicit \emph{inconclusive} when fewer than three rows are informative. The margin of 1.5 and the 80\% and three-row rules were chosen on simulated tables from one seed, as the smallest margin with no false alarm in any regime tested, and re-tested on fresh seeds and table shapes not used in tuning (Section~\ref{sec:d5eval}).
+
+A critical finding from D5 establishes that kappa and accuracy are related as on a balanced partition. By Corollary~\ref{cor:fp} that has two causes, a balanced partition ($\pi = 1/2$) or classifiers that predict the positive class for half the rows ($q = 1/2$), and accuracy and kappa alone cannot separate them. Many papers also report sensitivity and specificity, and these can. Accuracy is their class-weighted mean, $a = \pi_s\,\mathrm{sens} + (1 - \pi_s)\,\mathrm{spec}$, so the positive rate of the partition actually scored is
+\begin{equation}
+\pi_s = \frac{a - \mathrm{spec}}{\mathrm{sens} - \mathrm{spec}} ,
+\label{eq:pis}
+\end{equation}
+whatever $q$ is. The variant D5s evaluates Eq.~(\ref{eq:pis}) for each row over the box of values consistent with two-decimal rounding, counts a row as decisive when the resulting interval contains exactly one of $1/2$ and $\pi_0$, and applies the same 80\% and three-row rules to the decisive rows. Either form indicates a leak only when the source data are known to be imbalanced, which the paper itself states.
+
+\subsection{A check on an experimental design}
+
+\textbf{D6, attainable significance (utility).} With $n$ paired folds, the smallest two-sided Wilcoxon signed-rank $p$-value is $2/2^{n}$, and under a Holm correction \citep{holm} across $m$ contrasts the smallest adjusted value is $m$ times that. If it exceeds the significance level, no contrast can ever be declared significant whatever the effect size, and a null result is an artefact of the design. D6 reports this in closed form, together with the number of folds the design would need. The bound assumes the exact signed-rank test with no ties; ties and the normal approximation change the minimum only slightly. It is a necessary condition, not a sufficient one: folds of repeated cross-validation are not independent \citep{nadeau}, so a design that passes D6 can still overstate significance.
+
+\subsection{Implementation}\label{sec:impl}
+
+The checks are implemented in a Python package, \cc{credaudit} \citep{credaudit}, that depends only on NumPy, pandas and scikit-learn \citep{numpy,pandas,sklearn}. The figures in this paper were drawn with Matplotlib \citep{matplotlib} from the stored result files. A single call, \cc{audit(X, y, estimator, cv, table, ...)}, runs every check whose inputs are supplied. \cc{pipeline\_order\_source} takes a script or notebook. Each check returns a structured finding with its severity, a one-line summary and the supporting evidence, such as the extracted rule, the offending line of code or the fraction of rows affected. The package, the experiment scripts and the plotting code were written and debugged with a generative AI assistant, Claude (Anthropic), which also proposed several of the experimental designs; the authors reviewed the code and decided on the experiments. Correctness does not rest on that review alone: the repository's unit tests check every check on constructed cases, the vectorised D2b is tested row for row against a reference implementation, and every number in this paper is regenerated from the stored result files by scripts released with the software.
+
+%% ===================================================================== 4
+\section{Evaluation}\label{sec:eval}
+
+A detector is evaluated by planting what it is meant to find and counting how often it finds it, and by running it where there is nothing to find and counting how often it claims otherwise. Every rate below is a proportion over independent replicates and carries a 95\% Wilson interval \citep{wilson}.
+
+\subsection{Datasets and protocol}\label{sec:protocol}
+
+@@TABLE_DATASETS@@
+
+Table~\ref{tab:datasets} lists the @@N_DATASETS@@ datasets: the three credit datasets of the case study, DHL-614 \citep{dhldata}, GC-1000 \citep{hofmann} and the synthetic LAR-24K \citep{mishra}, and @@OTHER_PHRASE@@ @@OTHER_CITES@@, chosen because they are public, imbalanced and widely used. Categorical attributes are one-hot encoded with a level for missing values, which uses no statistic of the data; numeric missing values are imputed with the median of the training partition only.
+
+For each dataset, each of five resamplers and each of @@REPS@@ replicates, two partitions are drawn. The \emph{leaky} partition resamples the whole dataset to balance and then splits it 80/20 with stratification; the \emph{correct} partition splits first and resamples the training part only. The resamplers are random oversampling, SMOTE, ADASYN, SMOTE-Tomek and random undersampling, implemented directly so that their behaviour is explicit; @@IMBLEARN_SENTENCE@@ The resampler and the split draw from independent seeds. With one shared seed, NumPy's correlated streams placed the parents of synthetic rows in the evaluation partition far more often than chance: under partial SMOTE on GC-1000, D2b found @@SEED_SHARED@@ in ten replicates with a shared seed and @@SEED_SPLIT@@ with independent ones. A pipeline written with one \cc{random\_state} throughout can therefore hide part of its own leak from D2b. On both partitions we run D2 and D2b, and fit six classifiers (logistic regression, a depth-5 tree, five-nearest neighbours, Gaussian naive Bayes, a 300-tree random forest \citep{breiman} and histogram gradient boosting) whose two-decimal accuracy and kappa form the results table given to D5. D5 is run in its naive form and in the power-aware form of Section~\ref{sec:d5}, told the dataset's own positive rate as a paper would report it. A leaky partition is detected if any check reports critical; a correct partition that raises a critical finding is a false alarm. This gives @@N_PARTITIONS@@ partitions in all. These experiments ran under scikit-learn @@SK_NOW@@; the case study of Section~\ref{sec:case} reports our original analysis under scikit-learn @@SK_PAPER@@, and the two are reported separately for that reason.
+
+\subsection{Resampling before the split}\label{sec:g1}
+
+@@TABLE_G1@@
+
+With D5 in its power-aware form, the battery detected @@G1_LEAK_K@@ of @@G1_LEAK_N@@ leaky partitions, @@G1_LEAK_CI@@, and raised @@G1_FA_PHRASE@@ on the @@G1_CLEAN_N@@ correct ones (Table~\ref{tab:g1}). The @@G1_MISSED@@ it missed are all undersampling leaks on the datasets whose models are close to ceiling, @@G1_MISSED_DETAIL@@, explained below. Each leak was caught by the check designed for it. Random oversampling left @@G1_RO_DUP@@ of evaluation rows as verbatim copies, which D2 found on every partition while D2b, by construction, did not. The three interpolating resamplers left no copies at all, so D2 never fired, and D2b found every one. Random undersampling neither copies nor interpolates, so neither row-level check can see it, but it leaves the evaluation partition balanced, and D5 caught it from the results table on the datasets where the identity is informative.
+
+The naive form of D5 raised a false alarm on every correct partition of Breast Cancer Wisconsin, where the classifiers reach a mean accuracy of @@WDBC_ACC@@: at that accuracy kappa is within rounding of $2a-1$ whatever the class balance, exactly as Corollary~\ref{cor:fp} predicts. The power-aware form declared those tables inconclusive and raised @@G1_D5P_FA_PHRASE@@. The price is that it cannot see an undersampling leak on such data either, which the next section quantifies. @@G1_FA_EXPLAIN@@
+
+Oversampling before the split inflated random-forest accuracy by between @@G1_INFL_MIN@@ and @@G1_INFL_MAX@@ percentage points on average, depending on dataset and resampler, with the largest effects on the real credit datasets and the smallest on the two whose labels are nearly separable, LAR-24K and Breast Cancer Wisconsin. Undersampling before the split moves accuracy in either direction, because it changes the class balance of the evaluation partition itself, and its effect is not comparable. This is the pattern Section~\ref{sec:infl} discusses: a leak can only inflate a result where there is error left to remove.
+
+\subsection{D5 on simulated tables}\label{sec:d5eval}
+
+To map the behaviour of D5 beyond the datasets at hand, we simulated published tables of @@D5SIM_ROWS@@ rows, each scored on @@D5SIM_N@@ evaluation instances and rounded to two decimals, in two accuracy regimes: 0.55 to 0.93, the range of the credit literature, and 0.93 to 0.99. For each reported positive rate from 0.50 to 0.90 we drew @@D5SIM_TRIALS@@ tables from a correct evaluation, scored at the reported rate, and @@D5SIM_TRIALS@@ from a leaky one, scored on a balanced partition.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/Figure_2.pdf}
+\caption{\textbf{When the kappa identity carries evidence.} (a) Expected gap between $\kappa$ and $2a-1$ for a row scored on a partition with the reported positive rate; the grey band is the rounding tolerance and the dotted line the informativeness margin of Eq.~(\ref{eq:informative}). (b, c) Share of simulated tables flagged, with Wilson 95\% bands, in two accuracy regimes. The naive test detects every leak in both regimes and is not drawn; its cost is the false alarms shown.}
+\label{fig:d5}
+\end{figure}
+
+Figure~\ref{fig:d5} shows the result. In the typical regime the naive test is already reliable once the data are more imbalanced than 65:35, but in the high-accuracy regime it flags @@D5_NAIVE_HIGH70@@ of correct tables at a 70:30 ratio and every correct table closer to balance. The power-aware test raised no false alarm in @@D5SIM_AWARE_FA@@ correct tables across both regimes. It detected every leak wherever it reached a decision, which is from a 65:35 ratio in the typical regime and from 80:20 in the high one, with @@D5_AWARE_HIGH75@@ at 75:25. Elsewhere it reports inconclusive. That is the honest answer: on such tables no test of the identity can distinguish a balanced partition from an accurate model.
+
+@@D5ROBUST_TEXT@@
+
+\subsection{D1 against the shape of the rule}\label{sec:d1eval}
+
+D1 can only find a rule that a shallow tree can express. To measure where that stops, we replaced the label of each dataset with a rule drawn at random on its own numeric attributes, so that the features keep their real joint distribution, and asked whether D1 recognised the rule, over @@REPS@@ random rules per shape and dataset. Thresholds were drawn between the 25th and 75th percentiles, and rules with a positive rate outside 10--90\% were redrawn so that none could be detected from its imbalance alone.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/Figure_3.pdf}
+\caption{\textbf{D1 against the shape of the generating rule.} Share of random rules on real attributes that D1 flags as rule-generated, pooled over @@N_F1_DATASETS@@ datasets ($n = @@F1_N_PER@@$ per bar), with Wilson 95\% intervals. A disjunctive clause is a conjunction of two thresholds; the oblique rule thresholds a random linear combination of three standardised attributes; label noise flips the stated share of a two-term conjunction.}
+\label{fig:d1}
+\end{figure}
+
+Figure~\ref{fig:d1} shows that detection falls as the rule grows. D1 recognised @@F1_C1@@ of one-term rules, @@F1_C2@@ of two-term conjunctions, @@F1_C3@@ of three-term and @@F1_C4@@ of four-term ones, and @@F1_RATIO@@ of rules with a ratio term, which the ratio augmentation makes visible. Disjunctions fared worse, from @@F1_DISJ2@@ for two clauses to @@F1_DISJ6@@ for six, because a depth-6 tree runs out of leaves. Oblique rules, which threshold a linear combination of attributes, were almost never recognised (@@F1_OBLIQUE@@), since no small axis-aligned tree reproduces a sloping boundary. Nor were rules with as little as 2\% label noise (@@F1_NOISE2@@), which leave no tree with pure leaves. These rates are for the pure-fit criterion of Section~\ref{sec:battery}, chosen on development seeds disjoint from those reported here. The original held-out criterion alone recognised only @@F1O_C3@@ of three-term and @@F1O_C4@@ of four-term conjunctions. On the datasets' own labels D1 raised a critical finding on all @@F1_REAL_LAR@@ splits of LAR-24K, whose label is a rule, and on none of DHL-614 or GC-1000. It also flagged @@F1_REAL_WDBC@@ splits of Breast Cancer Wisconsin, whose classes are so nearly separable that a depth-6 tree can fit some training samples perfectly and still reach 98\% on held-out data. The original criterion raised no such alarm, so this is the price of the pure-fit criterion's gain in sensitivity, and a D1 finding on a real dataset with near-perfect accuracy should be read with it in mind. A clean D1 report therefore means that the label is not a short axis-aligned rule; it does not mean that the label is free of structure.
+
+\subsection{D3s on a labelled corpus}\label{sec:d3s}
+
+@@TABLE_D3S@@
+
+No public corpus labels evaluation code by the leaks it contains, so we built one. It instantiates @@D3S_IDIOMS@@ idioms for how imbalance handling and preprocessing are written in practice, each in six variants that differ in variable names, resampler, import style, script or notebook form and unrelated exploratory code, @@D3S_FILES@@ files in all. Five idioms are leaks that D3s is designed not to see. Because we wrote both the corpus and the check, the result on the idioms D3s covers measures coverage, not an independent sensitivity; @@TC_D3S@@.
+
+Table~\ref{tab:d3s} gives the result. D3s flagged @@D3S_COV@@ of the covered leaks and @@D3S_MILD@@ of the unsupervised pre-fitting cases, raised no finding on any of the @@D3S_CLEAN_N@@ correct files, and missed all of the five blind-spot idioms, as designed. Its median time was @@D3S_MS@@ per file. The blind spots are not hypothetical. The leaky protocol in our own experiment code, which resamples with a hand-written function imported from another module, passes D3s unflagged, which is why the experiments of this section verify the partitions themselves with D2 and D2b rather than the code that produced them.
+
+@@WILD_TEXT@@
+
+@@TOOLCMP_TEXT@@
+
+@@PATTERNS_TEXT@@
+
+\subsection{Where the battery fails}\label{sec:fail}
+
+The checks were designed for specific leaks, so it is necessary to measure what they miss as carefully as what they catch. Besides the rule shapes of Section~\ref{sec:d1eval}, we constructed three further leaks, over @@REPS@@ replicates each: a random split of drifting data, a target-derived feature added to the real datasets, and jittered copies on the real datasets (Figure~\ref{fig:fail}; Table~\ref{tab:fail} collects every measured miss).
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/Figure_4.pdf}
+\caption{\textbf{Two of the leaks the battery misses.} (a, b) A post-outcome feature $\delta y + \varepsilon$, $\varepsilon \sim N(0,1)$, added to each dataset except LAR-24K, whose label is itself a rule: the ROC-AUC inflation it causes in histogram gradient boosting, and how often D1 and D4 notice it. (c) Leaky random oversampling with Gaussian jitter of $\epsilon$ times each attribute's standard deviation added to the copies: share of leaky partitions flagged by D2 and D2b. Wilson 95\% bands in (b).}
+\label{fig:fail}
+\end{figure}
+
+@@TABLE_FAIL@@
+
+\emph{Temporal leakage.} On synthetic data with drift (3,000 rows ordered in time, six Gaussian attributes, a decision boundary that rotates by 1.5 radians over the period and a covariate shift in one attribute; 30\% positives), a random 80/20 split overstated ROC-AUC by @@F2_INFL@@ points relative to a split in time, and no check fired (@@F2_ANY@@). Nothing is copied, interpolated or rebalanced: the error lies in which rows were held out, which none of the checks examines \citep{roberts,gama}.
+
+\emph{Target-derived features.} A feature recorded after the outcome, with noise, inflated ROC-AUC by up to @@F3_INFL_MAX@@ points on the datasets whose labels are not themselves a rule (LAR-24K, on which D1 fires regardless, is excluded), yet D1 rarely saw it: at $\delta = @@F3_DGAP@@$ the feature already added @@F3_GAP_INFL@@ points of ROC-AUC while D1 reported critical in only @@F3_GAP_D1@@ of runs, and it fired reliably only from $\delta = @@F3_DFULL@@$, when the feature is nearly a copy of the label. D4 did better: its best single-attribute rule named the leaked feature in @@F3_D4_GAP@@ of runs at $\delta = @@F3_DGAP@@$, but D4 reports a baseline and leaves the judgement to the reader. Leakage through proxies of the outcome needs knowledge of when each variable was recorded, which no data-only check has.
+
+\emph{Near-duplicates.} With jitter of $10^{-6}$ standard deviations on the copied rows, D2 found nothing, but D2b still caught @@F4_D2B_1E6@@ of partitions, because a barely moved copy lies almost exactly on the segment from its original to a neighbour. At $10^{-4}$ both missed every partition at the default tolerance, while the copies still inflated accuracy (Section~\ref{sec:runtime} shows that a looser tolerance recovers them). Rounding, a change of unit or deliberate noise therefore defeats both checks; a near-duplicate test based on nearest-neighbour distances would close part of this gap at the cost of a threshold that depends on the data.
+
+\subsection{Runtime and the tolerance of D2b}\label{sec:runtime}
+
+@@RUNTIME_TEXT@@
+
+@@TABLE_TAU@@
+
+@@TAU_TEXT@@
+
+%% ===================================================================== 5
+\section{Case study: credit scoring}\label{sec:case}
+
+Credit scoring is a natural test of the battery: the datasets most used in the applied literature are small and imbalanced, one is synthetic, and reported accuracies on them range far above what careful benchmarks find attainable, ROC-AUC between about 0.75 and 0.80 \citep{baesens,lessmann,brownmues,gunnarsson,dastile}. We applied the battery to the three credit datasets of Table~\ref{tab:datasets} and then corrected what it found. This section reports our original analysis, archived with the software \citep{credaudit}, which used 15 stratified splits for the leakage experiment and 5-fold cross-validation repeated three times elsewhere; Supplementary Material S1--S6 gives the full benchmark.
+
+\subsection{A synthetic dataset whose labels are a rule}\label{sec:lar}
+
+Run on LAR-24K, D1 reported critical at depth @@LAR_DEPTH@@ and returned, without guidance, the rule
+\begin{equation}
+\begin{aligned}
+\text{approved} \iff{} & \text{employed} \wedge \text{credit score} \ge 551 \\
+ & \wedge\, \text{debt-to-income} \le 50 \\
+ & \wedge\, \text{loan amount}/\text{income} < 0.6 ,
+\end{aligned}
+\label{eq:larrule}
+\end{equation}
+which reproduces the label on all @@LAR_N@@ records with no mismatch (Figure~\ref{fig:lar}). The data do not decide between strict and non-strict bounds: the two records whose loan-to-income ratio is exactly 0.6, and the one whose debt-to-income is exactly 50, are rejected on other conditions, so either form reproduces every label, and the tree's midpoint split at 0.5997 in Figure~\ref{fig:lar} is one of them. The thresholds are exact. Displacing any boundary by the smallest step we tried introduces mismatches: one point of credit score costs @@LAR_P_CS@@, half a point of debt-to-income @@LAR_P_DTI@@ and five thousandths of the loan-to-income ratio @@LAR_P_LTI@@. Removing any conjunct costs between @@LAR_ABL_MIN@@ and @@LAR_ABL_MAX@@ mismatches, so none is redundant. Without the ratio augmentation of Section~\ref{sec:battery} the best depth-4 tree reaches only @@LAR_RAW@@, and D1 would have missed the rule.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/Figure_5.pdf}
+\caption{\textbf{The LAR-24K label rule, recovered.} A depth-4 tree on the four attributes and the loan-to-income ratio reproduces the rule of Eq.~(\ref{eq:larrule}) node for node; every leaf is pure. Each node shows the share of training rows reaching it and the class proportions.}
+\label{fig:lar}
+\end{figure}
+
+Two consequences follow. The first is that the loan-to-income ratio, which applied studies add to this dataset as a domain-motivated engineered feature, is a term of the generator, so its apparent value as a feature is an artefact. The second is that near-perfect accuracies on LAR-24K say nothing about credit risk. The dataset remains useful, but as a positive control: it is the only dataset here whose true decision function is known, so a pipeline that does not approach ceiling on it is misconfigured. Its free-text field, @@LAR_TEXT_UNIQUE@@ unique strings repeated across all rows, is independent of the label ($\chi^{2}$ test, $p = @@LAR_TEXT_P@@$).
+
+\subsection{Pre-split resampling}\label{sec:infl}
+
+@@TABLE_INFL@@
+
+Table~\ref{tab:infl} compares two pipelines that differ only in whether random oversampling precedes or follows the split. Over 15 splits, the leaky order inflated accuracy by @@INFL_DHL@@ points on DHL-614 and @@INFL_GC@@ on GC-1000, with single splits ranging up to @@INFL_MAX@@, and duplicated @@DUP_MIN@@--@@DUP_MAX@@\% of evaluation rows from training. In ranking terms it lifted ROC-AUC on GC-1000 from @@GC_AUC_OK@@ to @@GC_AUC_LEAK@@. On LAR-24K the inflation was @@INFL_LAR@@ points: where the task is already solved there is no error for a leak to remove, which is the same pattern Section~\ref{sec:g1} found across domains.
+
+\subsection{Baselines and transfer}
+
+D4 found that on DHL-614 the rule ``approve if the credit-history flag is satisfied or missing'' reaches an accuracy of @@DHL_RULE@@. The best of thirteen classifiers at the default threshold reaches @@DHL_BEST@@, a gap of one ten-thousandth, so thirteen models buy nothing over one attribute at that threshold. On GC-1000 the best single-attribute rule reaches @@GC_RULE@@ against a majority rate of @@GC_MAJ@@, which is why accuracy is an unsuitable headline metric there.
+
+Compared literally, the three schemas share no attribute name. After normalisation D7 matches three names, and each is coded incompatibly: credit history is a 0/1 flag in DHL-614 and five ordered levels in GC-1000, dependents is a count with a \emph{3+} level in one and 1 or 2 in the other, and loan amount is in thousands in DHL-614 and in currency units in LAR-24K. GC-1000 and LAR-24K share nothing. Transfer between them is therefore not a defined experiment. A model trained on four numeric LAR-24K attributes and applied by position to four GC-1000 attributes reaches ROC-AUC @@TR_NAIVE@@, and 20 random alignments give a mean of @@TR_RANDOM@@; both are chance, against @@TR_NATIVE@@ for a model trained on GC-1000 itself.
+
+\subsection{What remains once the errors are removed}
+
+With the leaks removed, the attainable ROC-AUC is @@AUC_GC@@ on GC-1000 and @@AUC_DHL@@ on DHL-614, in line with the benchmark literature, and no classifier among thirteen is significantly better than the runner-up once the dependence between folds is corrected \citep{nadeau}. These numbers, not the leaky ones, are what a paper on these datasets should be compared with. Supplementary Material S1--S6 reports the full corrected benchmark, including resampling, calibration and, for GC-1000, the only dataset distributed with a cost matrix, cost-sensitive thresholds.
+
+%% ===================================================================== 6
+\section{Discussion and limitations}\label{sec:discussion}
+
+\subsection{What a clean report means}
+
+A clean report from the battery is evidence of the absence of specific errors, not of an absence of error. It means that no evaluation row is a copy or an interpolation of a training row, that the label is not a short axis-aligned rule, that the code as written does not resample or pre-fit before partitioning by any idiom D3s covers, and that a published table does not betray a balanced evaluation partition where the evidence can decide. Section~\ref{sec:fail} measured what lies outside that: temporal and group structure, outcome proxies, near-duplicates, and rules that are oblique, disjunctive or noisy. These need knowledge the artefacts do not contain, such as when each variable was recorded or which rows belong to the same entity, and they remain the reader's responsibility and the author's. The battery is meant to make the errors that can be checked mechanically cheap to rule out, so that attention can go to the ones that cannot.
+
+@@SEED_TEXT@@
+
+D5 deserves a separate comment, because it is the check most likely to be used on other people's work. Its finding is an accusation, and Section~\ref{sec:d5eval} shows that its naive form makes false ones on accurate models. The power-aware form avoids them by refusing to decide where the identity carries no evidence, and we recommend that it be the only form used. Even then, a critical finding from accuracy and kappa alone cannot tell a balanced evaluation partition from classifiers trained on rebalanced data that predict half positives (Section~\ref{sec:g1}). Where the paper reports sensitivity and specificity, D5s resolves this; where it does not, a D5 finding is a question to put to the authors, not a conclusion.
+
+\subsection{Threats to validity}
+
+The leaks in Section~\ref{sec:eval} were injected into otherwise sound pipelines, so the detection rates describe each check in isolation; a real pipeline with several errors may interact with the checks in ways we did not test. The D3s corpus was written by the authors of the check, and the five blind-spot idioms are those we knew of; others surely exist, and the corpus is released so that they can be added. @@TC_THREAT@@Most datasets are small, which widens the intervals and limits what the inflation measurements say about larger data. The new experiments and the case study ran under different versions of scikit-learn; audit findings are properties of the data and did not depend on the version, but model-fitting results moved in the third decimal, which is why both versions are stated. Finally, LAR-24K is synthetic and its generator is undocumented; the case study relies on its rule-generated labels, which Section~\ref{sec:lar} recovers, not on any claim about real lending.
+
+\subsection{Using the battery}
+
+The checks map onto items of existing reporting standards \citep{reforms,pineau}: fit every transformation inside the training partition (D2, D2b, D3, D3s), report a trivial baseline (D4), check the label for determinism (D1), state the composition of the evaluation data (D5), verify that a planned set of tests can reach significance (D6) and do not claim transfer between disjoint schemas (D7). Turning those items into function calls is the contribution; it changes a checklist that depends on the author's diligence into a report that a reviewer can request.
+
+%% ===================================================================== 7
+\section{Conclusion}\label{sec:conclusion}
+
+Errors in an evaluation pipeline produce numbers that look like results. We have presented nine checks that detect the commonest such errors in imbalanced tabular classification from whichever artefact is available, including a results table alone, and evaluated them against injected ground truth across @@N_DATASETS@@ datasets in @@N_DOMAINS@@ domains. They flagged @@G1_LEAK_K@@ of @@G1_LEAK_N@@ leaky partitions, missing only pre-split undersampling (@@G1_MISSED_CONCL@@), raised @@G1_FA_PHRASE@@ on leak-free partitions, and we have measured the leaks they cannot see. In credit scoring they recovered the rule that generates a widely used synthetic dataset and quantified the inflation that pre-split resampling causes on real data. The checks are cheap enough to run on every experiment. Making that the default, in the way unit tests are the default in software, would remove a class of error from the literature at almost no cost.
+
+%% ===================================================================== back matter
+@@DECLARATIONS@@
+
+%% ===================================================================== appendices
+\appendix
+
+\section{Proofs}\label{app:proofs}
+
+\emph{Observation~\ref{obs:kappa}.} By Eq.~(\ref{eq:pe}), $\pi = 1/2$ gives $p_e = 1/2$ for every $q$. Substituting into $\kappa = (a - p_e)/(1 - p_e)$ gives $\kappa = (a - 1/2)/(1/2) = 2a - 1$.
+
+\emph{Proposition~\ref{prop:dev}.} Over the common denominator $1 - p_e$, the numerator of $\kappa - (2a - 1)$ is $a - p_e - (2a - 1)(1 - p_e) = (1 - a)(1 - 2p_e)$. The second form follows from $1 - 2p_e = -2(2\pi - 1)(q - 1/2)$, by Eq.~(\ref{eq:pe}).
+
+\emph{Corollary~\ref{cor:fp}.} The factor $1 - a$ vanishes only at $a = 1$, and $1 - 2p_e$ only at $\pi = 1/2$ or $q = 1/2$; the denominator is positive whenever $p_e < 1$. The bound is Eq.~(\ref{eq:delta}) with the factors in $\pi$ and $q$ held fixed.
+
+\section{Detection by dataset}\label{app:bydataset}
+
+Table~\ref{tab:bydataset} breaks down the results of Table~\ref{tab:g1} by dataset and resampler: for each, the leaky partitions flagged by D2, D2b, the power-aware D5 and the battery as a whole, the false alarms of both forms of D5 on correct partitions, and the change in random-forest accuracy caused by the leak.
+
+\FloatBarrier
+@@TABLE_BYDATASET@@
+
+\FloatBarrier
+\clearpage
+%%BIB%%
+
+\end{document}

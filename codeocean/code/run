@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Code Ocean entry point. Data are mounted at /data, results go to /results.
+set -euo pipefail
+export CREDIT_DATA_DIR=/data S2_DATA_DIR=/data
+cd /code/experiments
+pip install --no-deps /code >/dev/null
+python s2_d5sim.py
+python s2_d3s_bench.py
+S2_REPS=${S2_REPS:-50} python s2_eval.py
+S2_REPS=${S2_REPS:-50} python s2_failure.py
+cp -r results_s2 /results/

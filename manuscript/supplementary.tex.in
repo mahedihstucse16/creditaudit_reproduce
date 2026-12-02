@@ -1,0 +1,117 @@
+%% Supplementary material for the MLWA manuscript. Built by build.py.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+%% Compile with pdfLaTeX (intended). The guard below also lets XeLaTeX or LuaLaTeX
+%% produce the same document, in case an online editor defaults to one of them.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+  \usepackage{cmap}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  \usepackage{mathptmx}
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Termes}
+\fi
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,ragged2e,url,adjustbox}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\setlength{\tabcolsep}{4pt}
+
+\title{Supplementary material for\\[2pt] \large Auditing machine-learning evaluation pipelines for resampling leakage from data, code and published results}
+\author{@@SUPP_AUTHORS@@}
+\date{}
+
+\begin{document}
+\maketitle
+
+This document reports the corrected benchmark summarised in Section~5.4 of the article, on the three credit datasets of its Table~3. All analyses use the leak-free protocol: every transformation that learns from data, including imputation, encoding, scaling, resampling and calibration, is fitted inside the training partition only. Unless stated otherwise the design is stratified 5-fold cross-validation repeated three times, giving 15 fold estimates per model and dataset, with hyperparameters at library defaults and class weighting set to balanced wherever a learner supports it. The LAR-24K panel uses a fixed stratified subsample of 6,000 records. All quantities were produced by one scripted pipeline under Python @@ENV_PY@@ with scikit-learn @@SK_PAPER@@ \citep{sklearnsw}, NumPy @@ENV_NP@@, pandas @@ENV_PD@@ and SciPy @@ENV_SP@@ \citep{sklearn,numpy,pandas,scipy}, in which the pipeline is bitwise deterministic.
+
+\section{Discrimination of thirteen classifiers}\label{s:panel}
+
+The panel spans six families: logistic regression and linear discriminant analysis, Gaussian naive Bayes, $k$-nearest neighbours, an RBF support vector machine, a decision tree, random forest \citep{breiman}, extremely randomised trees \citep{geurts}, AdaBoost \citep{adaboost}, gradient boosting \citep{gbm} and histogram-based gradient boosting, a multilayer perceptron, and a stacking ensemble \citep{wolpert}.
+
+@@SUPP_TABLE_PANEL@@
+
+The attainable discrimination on the two real datasets is modest and consistent with the literature: @@AUC_GC@@ on GC-1000 and @@AUC_DHL@@ on DHL-614 \citep{lessmann}. LAR-24K is at ceiling for every flexible learner, as its rule-generated labels predict. The best model is not the same on any two datasets.
+
+\section{Statistical comparison}\label{s:stats}
+
+@@SUPP_TABLE_STATS@@
+
+The Friedman omnibus test \citep{friedman37} is significant on every dataset, but it establishes only that the thirteen classifiers are not all equivalent, which a panel containing a single decision tree guarantees. The comparison that matters, best against runner-up, was tested with the corrected resampled $t$-test of \citet{nadeau}, which accounts for the overlap between training sets across folds \citep{dietterich}; no difference is significant. Ranking over folds within a dataset departs from the multi-dataset framework of \citet{demsar}, so the fold-level Nemenyi diagrams \citep{nemenyi} in Figure~\ref{fig:cd} are descriptive. Applied across the three datasets as \citet{demsar} prescribes, the Friedman test gives $\chi^{2}(12) = @@FR_CHI@@$, $p = @@FR_P@@$.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{figures/supp/fig04_cd.pdf}
+\caption{Critical-difference diagrams. Lower ranks are better; models joined by a bar are not distinguishable at $\alpha = 0.05$ under the Nemenyi procedure.}
+\label{fig:cd}
+\end{figure}
+
+\section{Resampling against class weighting}\label{s:resampling}
+
+Six resamplers, random over- and undersampling, SMOTE \citep{smote}, ADASYN \citep{adasyn}, NearMiss \citep{nearmiss} and SMOTE-Tomek \citep{tomek,batista}, were compared with a class-weighted baseline across six classifiers and three datasets: @@RS_N@@ contrasts, each on 30 paired fold estimates, Wilcoxon signed-rank tests Holm-corrected \citep{holm} across the family. Thirty folds rather than ten are needed: with ten, the smallest attainable Holm-adjusted $p$-value across @@RS_N@@ contrasts is about 0.21, so no contrast could ever be significant.
+
+@@SUPP_TABLE_RS@@
+
+No resampler improved ROC-AUC in any contrast and @@RS_LOSS@@ contrasts were significantly worse. The pooled effect is @@RS_POOLED@@ points with a bootstrap interval of @@RS_CI@@, so this is an equivalence-or-harm result, not an underpowered null. NearMiss is markedly damaging, consistent with its discarding the majority examples that define the majority region.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{figures/supp/fig05_resampling.pdf}
+\caption{Change in ROC-AUC relative to the class-weighted baseline with bootstrap 95\% intervals, pooled (a) and by dataset (b).}
+\end{figure}
+
+\section{Probability calibration}\label{s:calibration}
+
+Platt scaling \citep{platt} and isotonic regression \citep{zadrozny} were fitted inside each training partition with internal cross-validation, and scored with the Brier score \citep{brier}.
+
+@@SUPP_TABLE_CAL@@
+
+On DHL-614 Platt scaling improved the Brier score of histogram gradient boosting by @@CAL_DHL@@\%, and on GC-1000 by @@CAL_GC@@\%, at unchanged ROC-AUC, the expected behaviour of a monotone transformation. The larger gain for boosted models than for random forest is consistent with \citet{niculescu}. The largest figure in the table belongs to the synthetic LAR-24K and should not be read as typical.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.85\linewidth]{figures/supp/fig06_calibration.pdf}
+\caption{Reliability curves for histogram gradient boosting before and after calibration.}
+\end{figure}
+
+\section{Cost-sensitive thresholding}\label{s:cost}
+
+GC-1000 is distributed with a cost matrix in which accepting a bad risk costs five units and rejecting a good one costs one \citep{hofmann}. It is the only dataset here whose target is realised credit quality, so the only one to which a default-loss matrix applies. Profit-based measures make the same point for credit scoring \citep{verbraken}. The threshold was chosen by nested cross-validation \citep{elkan}: within each outer training fold, on inner out-of-fold predictions of a calibrated model, and applied to the untouched outer fold.
+
+@@SUPP_TABLE_COST@@
+
+Nested selection reduced expected cost by @@COST_RED@@\% (95\% CI @@COST_CI@@), and cost fell in all 15 outer folds, with thresholds between @@T_MIN@@ and @@T_MAX@@. Rejecting every applicant costs @@REJ@@ per applicant, less than the @@DEF@@ of the model at the default threshold, so the honest comparison is against that policy, over which nested selection gains @@COST_TRIV@@\%. The cost-optimal threshold is $5/(5+1) \approx 0.833$ by decision theory; applied directly it costs @@THEO@@ per applicant against @@STAR@@ for the nested search, which confirms the theoretical value without improving on it.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.7\linewidth]{figures/supp/fig07_cost.pdf}
+\caption{Expected cost against threshold on GC-1000 under the official 5:1 matrix, pooled out-of-fold predictions. The unbiased nested estimate is in Table~\ref{tab:cost}.}
+\end{figure}
+
+\section{Further results}\label{s:further}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.95\linewidth]{figures/supp/fig08_roc_pr.pdf}
+\caption{Pooled out-of-fold ROC (a) and precision--recall (b) curves for the stacking ensemble; the precision--recall panel marks each dataset's positive rate \citep{saito}.}
+\end{figure}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.95\linewidth]{figures/supp/fig09_importance.pdf}
+\caption{Permutation importance \citep{fisher} on held-out data, random forest, 15 repeats. The attribute sets are disjoint across datasets, so the panels cannot be compared; permutation importance is unstable under correlated predictors \citep{hooker}.}
+\end{figure}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.95\linewidth]{figures/supp/fig10_learning.pdf}
+\caption{Learning curves, mean ROC-AUC over 15 folds at each training fraction. The curves have not saturated on GC-1000 and are dominated by variance on DHL-614.}
+\end{figure}
+
+@@SUPP_TABLE_GCM@@
+
+@@SUPP_TABLE_DHLM@@
+
+%%BIB%%
+
+\end{document}
