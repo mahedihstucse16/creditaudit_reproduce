@@ -1,0 +1,23 @@
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split, cross_val_score, StratifiedKFold, GridSearchCV
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report, roc_auc_score
+
+
+df = pd.read_csv('data.csv')
+X = df.drop(columns=['default'])
+y = df['default']
+
+print(df.describe())
+
+from sklearn.utils import resample
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
+clf = RandomForestClassifier().fit(X_train, y_train)
+p = clf.predict_proba(X_test)[:, 1]
+boot = []
+for i in range(1000):
+    yy, pp = resample(np.asarray(y_test), p, replace=True, random_state=i)
+    boot.append(roc_auc_score(yy, pp))
+print(np.percentile(boot, [2.5, 97.5]))
