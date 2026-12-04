@@ -1,6 +1,6 @@
 # credaudit
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24242613.svg)](https://doi.org/10.5281/zenodo.24242613)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24843099.svg)](https://doi.org/10.5281/zenodo.24843099)
 
 
 Code and data for the paper "Auditing machine-learning evaluation pipelines for resampling leakage from data, code and published results" (M. M. Hassan, A. H. M. S. Sadi, M. H. Jamil, A. A. Rian, A. Hossen, M. S. Sayeed).
