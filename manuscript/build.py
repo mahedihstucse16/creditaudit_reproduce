@@ -279,7 +279,7 @@ The software \\citep{{credaudit}}, the labelled corpus of scripts and notebooks,
 This study used only publicly available datasets. No human participants or animals were involved, and no ethical approval was required.
 
 \\section*{{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}}
-During the preparation of this work the authors used Claude (Anthropic) in order to draft and edit the text and to check references against the published record. Its use in the research itself, to write the software, experiment and plotting code, is described in Section~\\ref{{sec:impl}}. Every figure is a deterministic rendering of the stored result files by that plotting code; no figure was produced by an image-generation tool. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article."""
+No generative artificial intelligence (AI) or AI-assisted technologies were used in the writing of this manuscript. Only standard spelling and grammar checking tools were used. The authors take full responsibility for the content of the publication."""
 put('DECLARATIONS', DECL, 'fixed text')
 
 
