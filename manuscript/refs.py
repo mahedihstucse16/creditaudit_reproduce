@@ -283,7 +283,7 @@ ref('sklearnsw', type='software', authors=[('The scikit-learn developers', '')],
     status='check', note='concept DOI; the version-specific DOI for 1.6.1 can replace it')
 ref('credaudit', type='software', authors=A('Hassan, M. M.', 'Sadi, A. H. M. S.', 'Jamil, M. H.', 'Al Rian, A.', 'Hossen, A.', 'Sayeed, M. S.'),
     year=2026, title='credaudit: An audit battery for machine-learning evaluation pipelines', version='1.1.0',
-    publisher='Zenodo', doi='10.5281/zenodo.24242613', status='verified',
+    publisher='Zenodo', doi='10.5281/zenodo.24843099', status='verified',
     note='DOI issued when the repository is archived on Zenodo')
 # ------------------------------------------------------------- supplement only
 ref('friedman37', type='article', authors=A('Friedman, M.'), year=1937,
