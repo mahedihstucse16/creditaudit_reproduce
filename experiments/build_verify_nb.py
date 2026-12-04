@@ -23,7 +23,7 @@ cells = [md("""
 # Verify the evaluation of *Auditing machine-learning evaluation pipelines* (MLWA)
 
 This notebook reruns the evaluation of the article (Section 4, and the shared-seed analysis
-in Section 6.1) from the code archived on Zenodo, **doi:10.5281/zenodo.24242613**, and
+in Section 6.1) from the code archived on Zenodo, **doi:10.5281/zenodo.24843099**, and
 compares every headline number with the archived results, which are the numbers the article
 prints.
 
@@ -45,7 +45,7 @@ archived in `results/results_v2`, and it is verified separately.
 cells.append(code(r'''
 # ---- 1. Code from Zenodo, pinned environment (restarts the session once) ----------
 import os, sys, json, glob, shutil, subprocess, zipfile, urllib.request
-RECORD = '24242613'
+RECORD = '24843099'
 MARK = '.mlwa_env_ready'
 
 if not os.path.isdir('credaudit'):
