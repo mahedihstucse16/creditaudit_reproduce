@@ -1,0 +1,4 @@
+Dataset,Majority,Best 1-rule acc,Rule,Best model (AUC),Best model bal.acc,Best model acc @0.5,Max acc @0.5 over all 13 models
+DHL-614,0.6872964169381107,0.8094462540716613,"Credit_History: positive iff level in ['1.0', 'MISSING']",RF (0.771),0.6937130344715484,0.7855835443600337,0.809462881514061
+GC-1000,0.7,0.717,"credit_history: positive iff level in ['critical', 'delayed', 'repaid']",Stacking (0.791),0.6675396825396827,0.7576666666666667,0.7576666666666667
+LAR-24K,0.836125,0.836125,majority class,MLP (1.000),0.9931129913078363,0.9960000000000001,0.9960000000000001

@@ -1,0 +1,125 @@
+{
+ "prop2": {
+  "n": 9064,
+  "max_abs_error": 2.2898349882893854e-16,
+  "mean_abs_error": 1.0553657908658994e-16
+ },
+ "d5_detection": {
+  "0.50": 1.0,
+  "0.55": 0.9925,
+  "0.60": 0.4975,
+  "0.65": 0.0425,
+  "0.70": 0.0,
+  "0.75": 0.0,
+  "0.80": 0.0
+ },
+ "d5_sensitivity": 1.0,
+ "d5_fpr_at_070": 0.0,
+ "d2_injection": {
+  "0.00": {
+   "detected": 0.0,
+   "accuracy": 0.77
+  },
+  "0.05": {
+   "detected": 0.05,
+   "accuracy": 0.7866666666666666
+  },
+  "0.10": {
+   "detected": 0.1,
+   "accuracy": 0.8
+  },
+  "0.20": {
+   "detected": 0.2,
+   "accuracy": 0.8033333333333332
+  },
+  "0.30": {
+   "detected": 0.3,
+   "accuracy": 0.83
+  },
+  "0.40": {
+   "detected": 0.4,
+   "accuracy": 0.8533333333333334
+  },
+  "0.50": {
+   "detected": 0.5,
+   "accuracy": 0.8733333333333333
+  }
+ },
+ "d2_runtime": {
+  "1000": 0.02490979599997445,
+  "4000": 0.0464917519999517,
+  "8000": 0.0752840999999762,
+  "24000": 0.1855792940000356,
+  "72000": 0.29594105299997864
+ },
+ "d1_runtime_24k": 0.25,
+ "self_audit": {
+  "DHL-614": {
+   "D1 label determinism": {
+    "severity": "ok",
+    "summary": "depth-3 tree reaches 0.8211; no determinism detected"
+   },
+   "D4 trivial baselines": {
+    "severity": "ok",
+    "summary": "majority 0.6873; best single-attribute rule 0.8094 (Credit_History == 1 -> positive)"
+   },
+   "D2 fold integrity": {
+    "severity": "ok",
+    "summary": "worst fold has 0.0% of its validation rows duplicated from training (mean 0.0%)"
+   }
+  },
+  "GC-1000": {
+   "D1 label determinism": {
+    "severity": "ok",
+    "summary": "depth-4 tree reaches 0.7450; no determinism detected"
+   },
+   "D4 trivial baselines": {
+    "severity": "ok",
+    "summary": "majority 0.7000; best single-attribute rule 0.7100 (credit_history_fully repaid == 0 -> positive)"
+   },
+   "D2 fold integrity": {
+    "severity": "ok",
+    "summary": "worst fold has 0.0% of its validation rows duplicated from training (mean 0.0%)"
+   }
+  },
+  "LAR-24K": {
+   "D1 label determinism": {
+    "severity": "critical",
+    "summary": "depth-4 tree reaches 1.0000 on held-out data -- the label appears to be rule-generated"
+   },
+   "D4 trivial baselines": {
+    "severity": "ok",
+    "summary": "majority 0.8362; best single-attribute rule 0.8362 (majority class)"
+   },
+   "D2 fold integrity": {
+    "severity": "ok",
+    "summary": "worst fold has 0.0% of its validation rows duplicated from training (mean 0.0%)"
+   }
+  }
+ },
+ "d3": {
+  "good": "ok",
+  "good_msg": "1 resampler(s) found, all enclosed in a Pipeline",
+  "loose": "critical",
+  "loose_msg": "1 resampler(s) not enclosed in a Pipeline: FakeSMOTE",
+  "none": "ok"
+ },
+ "d6": {
+  "ten": {
+   "p_min": 0.001953125,
+   "holm_min": 0.2109375,
+   "attainable": false,
+   "folds_required": 13
+  },
+  "thirty": {
+   "p_min": 1.862645149230957e-09,
+   "holm_min": 2.0116567611694336e-07,
+   "attainable": true,
+   "folds_required": 13
+  }
+ },
+ "d7": {
+  "severity": "critical",
+  "summary": "3 of 3 dataset pairs share no attributes -- cross-dataset transfer is undefined"
+ }
+}

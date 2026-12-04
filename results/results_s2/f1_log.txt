@@ -1,0 +1,1 @@
+F1 {'conj1': 1.0, 'conj2': 0.99, 'conj3': 0.9, 'disj2': 0.94, 'disj3': 0.84, 'disj4': 0.78, 'disj6': 0.65, 'ratio': 0.86, 'oblique': 0.18, 'noise1': 0.45, 'noise2': 0.09, 'noise5': 0.0, 'conj4': 0.62}

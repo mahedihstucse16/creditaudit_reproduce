@@ -1,0 +1,240 @@
+{
+ "sensitivity_all_leaks": {
+  "rate": 0.7058823529411765,
+  "lo": 0.6112835085088869,
+  "hi": 0.7855364186153614,
+  "k": 72,
+  "n": 102
+ },
+ "sensitivity_covered_idioms": {
+  "rate": 1.0,
+  "lo": 0.9493488266449553,
+  "hi": 0.9999999999999999,
+  "k": 72,
+  "n": 72
+ },
+ "sensitivity_blind_idioms": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.11351339476145204,
+  "k": 0,
+  "n": 30
+ },
+ "mild_flagged_any": {
+  "rate": 1.0,
+  "lo": 0.8241207740667156,
+  "hi": 1.0,
+  "k": 18,
+  "n": 18
+ },
+ "specificity": {
+  "rate": 1.0,
+  "lo": 0.9258998692515198,
+  "hi": 1.0,
+  "k": 48,
+  "n": 48
+ },
+ "agreement_with_expected": 1.0,
+ "per_idiom": {
+  "imb_full_split": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "imb_full_cv": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "imb_full_kfold_loop": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "utils_resample_concat": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "df_sample_replace": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "resample_train_then_cv": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "resample_train_then_grid": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "resample_test_partition": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "helper_function": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "old_api_fit_sample": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "selectkbest_full": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "target_encoding_full": {
+   "label": "leak",
+   "expected": "critical",
+   "observed": {
+    "critical": 6
+   }
+  },
+  "scaler_full": {
+   "label": "mild",
+   "expected": "warn",
+   "observed": {
+    "warn": 6
+   }
+  },
+  "imputer_full": {
+   "label": "mild",
+   "expected": "warn",
+   "observed": {
+    "warn": 6
+   }
+  },
+  "pca_full": {
+   "label": "mild",
+   "expected": "warn",
+   "observed": {
+    "warn": 6
+   }
+  },
+  "split_then_resample": {
+   "label": "clean",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "imb_pipeline_cv": {
+   "label": "clean",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "imb_pipeline_grid": {
+   "label": "clean",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "class_weight_cv": {
+   "label": "clean",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "scaler_on_train": {
+   "label": "clean",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "shuffle_frac1": {
+   "label": "clean",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "bootstrap_ci": {
+   "label": "clean",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "label_encoder": {
+   "label": "clean",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "manual_concat_dup": {
+   "label": "leak",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "np_repeat_index": {
+   "label": "leak",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "disk_round_trip": {
+   "label": "leak",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "getattr_dynamic": {
+   "label": "leak",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  },
+  "class_method": {
+   "label": "leak",
+   "expected": "ok",
+   "observed": {
+    "ok": 6
+   }
+  }
+ },
+ "median_ms": 0.5059470000219335,
+ "max_ms": 4.347138999946765,
+ "n_files": 168,
+ "n_notebooks": 84
+}

@@ -1,0 +1,22 @@
+Check,Input,Severity,Detail
+D1,DHL-614,ok,holdout_acc=0.8216; rule=None
+D2,DHL-614,ok,dup_fraction=0.0000
+D2b,DHL-614,ok,interpolated_fraction=0.0000
+D4,DHL-614,warn,"majority=0.6873; best_rule_acc=0.8094; rule=Credit_History: positive iff level in ['1.0', 'MISSING']"
+D1,GC-1000,ok,holdout_acc=0.7067; rule=None
+D2,GC-1000,ok,dup_fraction=0.0000
+D2b,GC-1000,ok,interpolated_fraction=0.0000
+D4,GC-1000,warn,"majority=0.7000; best_rule_acc=0.7170; rule=credit_history: positive iff level in ['critical', 'delayed', 'repaid']"
+D1,LAR-24K,critical,holdout_acc=0.9999; rule=Employment_Status_unemployed <= 0.5 AND Credit_Score > 550.5 AND (Income/Loan_Amount) > 1.667 AND DTI_Ratio <= 50.02
+D2,LAR-24K,ok,dup_fraction=0.0000
+D2b,LAR-24K,ok,interpolated_fraction=0.0000
+D4,LAR-24K,warn,majority=0.8361; best_rule_acc=0.8361; rule=majority class
+D3,benchmark pipeline (no sampler),ok,[]
+D3,sampler enclosed in pipeline,ok,[]
+D3,bare sampler,critical,['BareSampler']
+D6,10 folds x 108 contrasts,critical,min Holm-adjusted p=2.11e-01; folds needed=13
+D6,30 folds x 108 contrasts,ok,min Holm-adjusted p=2.01e-07; folds needed=13
+D7,three study schemas,critical,"{'DHL-614 & GC-1000': 0, 'DHL-614 & LAR-24K': 0, 'GC-1000 & LAR-24K': 0}"
+D5,DHL-614: leaky-arm table (15 rows),critical,15/15 rows satisfy kappa=2a-1; max dev 0.010
+D5,GC-1000: leaky-arm table (15 rows),critical,15/15 rows satisfy kappa=2a-1; max dev 0.010
+D5,LAR-24K: leaky-arm table (15 rows),critical,15/15 rows satisfy kappa=2a-1; max dev 0.010

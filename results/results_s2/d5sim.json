@@ -1,0 +1,525 @@
+{
+ "trials": 400,
+ "rows": 11,
+ "n": 200,
+ "regimes": {
+  "typical": [
+   0.55,
+   0.93
+  ],
+  "high": [
+   0.93,
+   0.99
+  ]
+ },
+ "results": {
+  "typical": {
+   "0.50": {
+    "false_alarm_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "inconclusive_clean": 1.0,
+    "inconclusive_leaky": 1.0
+   },
+   "0.55": {
+    "false_alarm_naive": {
+     "rate": 0.93,
+     "lo": 0.9006910533061235,
+     "hi": 0.9511283734385546,
+     "k": 372
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "inconclusive_clean": 1.0,
+    "inconclusive_leaky": 1.0
+   },
+   "0.60": {
+    "false_alarm_naive": {
+     "rate": 0.1025,
+     "lo": 0.07645885280453395,
+     "hi": 0.13610342130939745,
+     "k": 41
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "inconclusive_clean": 1.0,
+    "inconclusive_leaky": 1.0
+   },
+   "0.65": {
+    "false_alarm_naive": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "inconclusive_clean": 0.0,
+    "inconclusive_leaky": 0.0
+   },
+   "0.70": {
+    "false_alarm_naive": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "inconclusive_clean": 0.0,
+    "inconclusive_leaky": 0.0
+   },
+   "0.75": {
+    "false_alarm_naive": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "inconclusive_clean": 0.0,
+    "inconclusive_leaky": 0.0
+   },
+   "0.80": {
+    "false_alarm_naive": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "inconclusive_clean": 0.0,
+    "inconclusive_leaky": 0.0
+   },
+   "0.85": {
+    "false_alarm_naive": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "inconclusive_clean": 0.0,
+    "inconclusive_leaky": 0.0
+   },
+   "0.90": {
+    "false_alarm_naive": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "inconclusive_clean": 0.0,
+    "inconclusive_leaky": 0.0
+   }
+  },
+  "high": {
+   "0.50": {
+    "false_alarm_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "inconclusive_clean": 1.0,
+    "inconclusive_leaky": 1.0
+   },
+   "0.55": {
+    "false_alarm_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "inconclusive_clean": 1.0,
+    "inconclusive_leaky": 1.0
+   },
+   "0.60": {
+    "false_alarm_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "inconclusive_clean": 1.0,
+    "inconclusive_leaky": 1.0
+   },
+   "0.65": {
+    "false_alarm_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "inconclusive_clean": 1.0,
+    "inconclusive_leaky": 1.0
+   },
+   "0.70": {
+    "false_alarm_naive": {
+     "rate": 0.595,
+     "lo": 0.5462106162120411,
+     "hi": 0.6419820478362016,
+     "k": 238
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "inconclusive_clean": 1.0,
+    "inconclusive_leaky": 1.0
+   },
+   "0.75": {
+    "false_alarm_naive": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 0.86,
+     "lo": 0.8225607691319421,
+     "hi": 0.8905903788403464,
+     "k": 344
+    },
+    "inconclusive_clean": 0.1475,
+    "inconclusive_leaky": 0.14
+   },
+   "0.80": {
+    "false_alarm_naive": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "inconclusive_clean": 0.0,
+    "inconclusive_leaky": 0.0
+   },
+   "0.85": {
+    "false_alarm_naive": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "inconclusive_clean": 0.0,
+    "inconclusive_leaky": 0.0
+   },
+   "0.90": {
+    "false_alarm_naive": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "false_alarm_aware": {
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.009512294482932589,
+     "k": 0
+    },
+    "detection_naive": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "detection_aware": {
+     "rate": 1.0,
+     "lo": 0.9904877055170676,
+     "hi": 1.0,
+     "k": 400
+    },
+    "inconclusive_clean": 0.0,
+    "inconclusive_leaky": 0.0
+   }
+  }
+ }
+}

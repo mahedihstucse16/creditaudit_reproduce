@@ -1,0 +1,46 @@
+Where,Quantity,Manuscript,Replace_with,Action
+C1 (scorecard),LAR-24K rule mismatches,0,0,keep (optionally update to this run)
+C1 (scorecard),Depth-4 tree acc with LTI,0.9998,0.9999,keep (optionally update to this run)
+C1 (scorecard),Depth-4 tree acc without LTI,0.958,0.960,keep (optionally update to this run)
+C1 (scorecard),DHL-614 leak inflation (pp),15.5,11.7,REPLACE
+C1 (scorecard),GC-1000 leak inflation (pp),15.1,13.8,keep (optionally update to this run)
+C1 (scorecard),LAR-24K leak inflation (pp),0.3,0.2,keep (optionally update to this run)
+C1 (scorecard),DHL-614 duplicated test rows %,45.6,38.4,REPLACE
+C1 (scorecard),GC-1000 duplicated test rows %,46.3,41.0,REPLACE
+C1 (scorecard),DHL-614 best 1-rule accuracy,0.8094,0.8094,keep (optionally update to this run)
+C1 (scorecard),GC-1000 best 1-rule accuracy,0.710,0.717,REPLACE
+C1 (scorecard),Transfer AUC (position-aligned),0.497,0.492,keep (optionally update to this run)
+C2 (scorecard),D5 flag rate at pi=0.50,1.00,1.00,keep (optionally update to this run)
+C2 (scorecard),D5 false-positive rate at pi=0.70,0.000,0.000,keep (optionally update to this run)
+C3 (scorecard),DHL-614 best ROC-AUC,0.773,0.771,keep (optionally update to this run)
+C3 (scorecard),GC-1000 best ROC-AUC,0.791,0.791,keep (optionally update to this run)
+C3 (scorecard),LAR-24K best ROC-AUC,0.9999,0.9998,keep (optionally update to this run)
+C3 (scorecard),"Nemenyi CD (k=13, N=15)",4.71,4.71,keep (optionally update to this run)
+C4 (scorecard),Resampling: significant wins,0,0,keep (optionally update to this run)
+C4 (scorecard),Resampling: significant losses,29,28,keep (optionally update to this run)
+C4 (scorecard),Resampling pooled dAUC (pp),-0.67,-1.30,REPLACE
+C4 (scorecard),NearMiss mean dAUC (pp),-2.82,-5.66,REPLACE
+C4 (scorecard),"Platt Brier change %, LAR-24K HistGB",-27.5,-21.3,keep (optionally update to this run)
+C4 (scorecard),"Platt Brier change %, GC-1000 HistGB",-7.6,-6.2,keep (optionally update to this run)
+C4 (scorecard),"Platt Brier change %, DHL-614 HistGB",-10.6,-11.0,keep (optionally update to this run)
+C4 (scorecard),"Cost per applicant, default t=0.5",1.031,1.031,keep (optionally update to this run)
+C4 (scorecard),"Cost per applicant, nested t*",0.561,0.565,keep (optionally update to this run)
+C4 (scorecard),Nested cost reduction %,45.6,45.2,keep (optionally update to this run)
+C4 (scorecard),Mean nested threshold,0.81,0.82,keep (optionally update to this run)
+C3 (scorecard),DHL-614: best vs runner-up NOT significant (NB),True,True,keep (optionally update to this run)
+C3 (scorecard),GC-1000: best vs runner-up NOT significant (NB),True,True,keep (optionally update to this run)
+C3 (scorecard),LAR-24K: best vs runner-up NOT significant (NB),True,True,keep (optionally update to this run)
+VI-B,"Friedman across the 3 datasets, p",0.048,0.078,"REPLACE; say ""not significant"" if above 0.05"
+VI-B,Largest mean-rank difference vs CD (N=3),10.0 vs 10.5,10.3 vs 10.5,REPLACE
+Table 6,GC-1000 best one-attribute rule,"0.710, credit_history != 'fully repaid'","0.717, credit_history: positive iff level in ['critical', 'delayed', 'repaid']",REPLACE
+VI-F / abstract,Cost reduction vs reject-everyone policy (%),not reported,19.3,ADD next to the reduction vs t=0.5
+VI-F,Cost per applicant: reject everyone,not reported,0.700,ADD to Table 15
+VI-F,Cost per applicant at theoretical t = 0.833,not reported,0.563,ADD to Table 15
+V-D / Table 9,SMOTE-before-split leak on GC-1000: inflation (pp) / D2 / D2b,not reported,10.2 pp / 0.0% / 17.8%,ADD; state that D2 sees exact copies only
+Table 17,GNB on DHL-614: F1 / Brier,0.0154 / 0.6810,0.8658 / 0.1827,REPLACE (manuscript row looks like a bug)
+VI-E / abstract,"Platt Brier change, DHL-614 LR",see Table 14,-0.0% (corrected p = 0.973),"Lead with real-data values, not the LAR-24K maximum"
+VI-E / abstract,"Platt Brier change, DHL-614 RF",see Table 14,-1.6% (corrected p = 0.285),"Lead with real-data values, not the LAR-24K maximum"
+VI-E / abstract,"Platt Brier change, DHL-614 HistGB",see Table 14,-11.0% (corrected p = 0.002),"Lead with real-data values, not the LAR-24K maximum"
+VI-E / abstract,"Platt Brier change, GC-1000 LR",see Table 14,-0.8% (corrected p = 0.437),"Lead with real-data values, not the LAR-24K maximum"
+VI-E / abstract,"Platt Brier change, GC-1000 RF",see Table 14,-1.4% (corrected p = 0.114),"Lead with real-data values, not the LAR-24K maximum"
+VI-E / abstract,"Platt Brier change, GC-1000 HistGB",see Table 14,-6.2% (corrected p = 0.101),"Lead with real-data values, not the LAR-24K maximum"

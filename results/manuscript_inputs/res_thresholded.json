@@ -1,0 +1,14 @@
+{
+ "n_arms": 12,
+ "n_worse": 11,
+ "n_better": 1,
+ "best_margin": 0.003350256422811393,
+ "best_margin_p": 0.8374251387635983,
+ "example": {
+  "dataset": "GC-1000",
+  "classifier": "random forest",
+  "threshold_shift": 0.699,
+  "oversampling": 0.641,
+  "class_weighted": 0.543
+ }
+}

@@ -1,0 +1,21 @@
+1000 jobs, 2000 partitions, 1565s
+DHL-614   RandomOver  leak: D2 1.00 D2b 0.00 D5 1.00/1.00 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.69) | infl +12.0pp
+DHL-614   SMOTE       leak: D2 0.00 D2b 1.00 D5 1.00/1.00 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.69) | infl +5.9pp
+DHL-614   ADASYN      leak: D2 0.00 D2b 1.00 D5 1.00/1.00 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.69) | infl +6.1pp
+DHL-614   SMOTETomek  leak: D2 0.00 D2b 1.00 D5 1.00/1.00 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.69) | infl +5.7pp
+DHL-614   RandomUnder leak: D2 0.00 D2b 0.00 D5 1.00/1.00 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.69) | infl -3.1pp
+GC-1000   RandomOver  leak: D2 1.00 D2b 0.00 D5 1.00/1.00 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.70) | infl +12.4pp
+GC-1000   SMOTE       leak: D2 0.00 D2b 1.00 D5 1.00/1.00 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.70) | infl +7.7pp
+GC-1000   ADASYN      leak: D2 0.00 D2b 1.00 D5 1.00/1.00 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.70) | infl +8.0pp
+GC-1000   SMOTETomek  leak: D2 0.00 D2b 1.00 D5 1.00/1.00 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.70) | infl +8.7pp
+GC-1000   RandomUnder leak: D2 0.00 D2b 0.00 D5 1.00/1.00 any 1.00/1.00 | correct any 0.02/0.02 (pi 0.70) | infl -0.2pp
+LAR-24K   RandomOver  leak: D2 1.00 D2b 0.00 D5 1.00/0.78 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.16) | infl +0.4pp
+LAR-24K   SMOTE       leak: D2 0.00 D2b 1.00 D5 1.00/0.80 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.16) | infl +0.4pp
+LAR-24K   ADASYN      leak: D2 0.00 D2b 1.00 D5 1.00/0.86 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.16) | infl +0.4pp
+LAR-24K   SMOTETomek  leak: D2 0.00 D2b 1.00 D5 1.00/0.94 any 1.00/1.00 | correct any 0.00/0.00 (pi 0.16) | infl +0.4pp
+LAR-24K   RandomUnder leak: D2 0.00 D2b 0.00 D5 1.00/0.94 any 1.00/0.94 | correct any 0.00/0.00 (pi 0.16) | infl +1.1pp
+WDBC-569  RandomOver  leak: D2 1.00 D2b 0.00 D5 1.00/0.00 any 1.00/1.00 | correct any 1.00/0.00 (pi 0.37) | infl +1.5pp
+WDBC-569  SMOTE       leak: D2 0.00 D2b 1.00 D5 1.00/0.00 any 1.00/1.00 | correct any 0.98/0.00 (pi 0.37) | infl +0.5pp
+WDBC-569  ADASYN      leak: D2 0.00 D2b 1.00 D5 1.00/0.00 any 1.00/1.00 | correct any 1.00/0.00 (pi 0.37) | infl +0.0pp
+WDBC-569  SMOTETomek  leak: D2 0.00 D2b 1.00 D5 1.00/0.00 any 1.00/1.00 | correct any 1.00/0.00 (pi 0.37) | infl +1.6pp
+WDBC-569  RandomUnder leak: D2 0.00 D2b 0.00 D5 1.00/0.00 any 1.00/0.00 | correct any 1.00/0.00 (pi 0.37) | infl +0.4pp

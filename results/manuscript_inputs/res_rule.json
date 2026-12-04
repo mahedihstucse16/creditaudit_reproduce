@@ -1,0 +1,132 @@
+{
+ "base": 1.0,
+ "n": 24000,
+ "perturb": [
+  {
+   "condition": "Credit_Score >= 551",
+   "points": [
+    {
+     "offset": "-D3",
+     "errors": 117
+    },
+    {
+     "offset": "-D2",
+     "errors": 67
+    },
+    {
+     "offset": "-D1",
+     "errors": 15
+    },
+    {
+     "offset": "exact",
+     "errors": 0
+    },
+    {
+     "offset": "+D1",
+     "errors": 15
+    },
+    {
+     "offset": "+D2",
+     "errors": 76
+    },
+    {
+     "offset": "+D3",
+     "errors": 146
+    }
+   ]
+  },
+  {
+   "condition": "DTI_Ratio <= 50",
+   "points": [
+    {
+     "offset": "-D3",
+     "errors": 179
+    },
+    {
+     "offset": "-D2",
+     "errors": 70
+    },
+    {
+     "offset": "-D1",
+     "errors": 19
+    },
+    {
+     "offset": "exact",
+     "errors": 0
+    },
+    {
+     "offset": "+D1",
+     "errors": 9
+    },
+    {
+     "offset": "+D2",
+     "errors": 50
+    },
+    {
+     "offset": "+D3",
+     "errors": 121
+    }
+   ]
+  },
+  {
+   "condition": "Loan/Income < 0.60",
+   "points": [
+    {
+     "offset": "-D3",
+     "errors": 327
+    },
+    {
+     "offset": "-D2",
+     "errors": 138
+    },
+    {
+     "offset": "-D1",
+     "errors": 34
+    },
+    {
+     "offset": "exact",
+     "errors": 0
+    },
+    {
+     "offset": "+D1",
+     "errors": 30
+    },
+    {
+     "offset": "+D2",
+     "errors": 133
+    },
+    {
+     "offset": "+D3",
+     "errors": 328
+    }
+   ]
+  }
+ ],
+ "ablate": [
+  {
+   "term": "employment status",
+   "errors": 3932
+  },
+  {
+   "term": "credit score",
+   "errors": 3303
+  },
+  {
+   "term": "loan-to-income ratio",
+   "errors": 1313
+  },
+  {
+   "term": "debt-to-income ratio",
+   "errors": 961
+  }
+ ],
+ "perturb_cols": [
+  "-D3",
+  "-D2",
+  "-D1",
+  "exact",
+  "+D1",
+  "+D2",
+  "+D3"
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "tol": 0.025,
+ "tables": [
+  {
+   "table": "SMOTE (Table II)",
+   "fit": 10,
+   "n": 11,
+   "maxdev": 0.38
+  },
+  {
+   "table": "NearMiss (Table III)",
+   "fit": 11,
+   "n": 11,
+   "maxdev": 0.02
+  },
+  {
+   "table": "SMOTETomek (Table IV)",
+   "fit": 11,
+   "n": 11,
+   "maxdev": 0.02
+  },
+  {
+   "table": "RandomOver (Table V)",
+   "fit": 5,
+   "n": 11,
+   "maxdev": 0.28
+  }
+ ],
+ "rows": [
+  {
+   "table": "SMOTE (Table II)",
+   "model": "SVM",
+   "acc": 0.5,
+   "kappa_printed": 0.38,
+   "kappa_implied": 0.0,
+   "dev": 0.38,
+   "acc_implied": 0.69
+  },
+  {
+   "table": "RandomOver (Table V)",
+   "model": "Naive Bayes",
+   "acc": 0.69,
+   "kappa_printed": 0.34,
+   "kappa_implied": 0.38,
+   "dev": 0.04,
+   "acc_implied": 0.67
+  },
+  {
+   "table": "RandomOver (Table V)",
+   "model": "RF",
+   "acc": 0.9,
+   "kappa_printed": 0.77,
+   "kappa_implied": 0.8,
+   "dev": 0.03,
+   "acc_implied": 0.885
+  },
+  {
+   "table": "RandomOver (Table V)",
+   "model": "KNN",
+   "acc": 0.59,
+   "kappa_printed": 0.34,
+   "kappa_implied": 0.18,
+   "dev": 0.16,
+   "acc_implied": 0.67
+  },
+  {
+   "table": "RandomOver (Table V)",
+   "model": "SVM",
+   "acc": 0.55,
+   "kappa_printed": 0.38,
+   "kappa_implied": 0.1,
+   "dev": 0.28,
+   "acc_implied": 0.69
+  },
+  {
+   "table": "RandomOver (Table V)",
+   "model": "XGBoost",
+   "acc": 0.88,
+   "kappa_printed": 0.71,
+   "kappa_implied": 0.76,
+   "dev": 0.05,
+   "acc_implied": 0.855
+  },
+  {
+   "table": "RandomOver (Table V)",
+   "model": "Stacking",
+   "acc": 0.93,
+   "kappa_printed": 0.78,
+   "kappa_implied": 0.86,
+   "dev": 0.08,
+   "acc_implied": 0.89
+  }
+ ],
+ "fit_234": 32,
+ "n_234": 33,
+ "fit_5": 5,
+ "n_5": 11
+}

@@ -1,0 +1,5 @@
+,ROC-AUC
+position_aligned_auc,0.4922761904761905
+random_alignment_mean,0.497622619047619
+random_alignment_sd,0.00669443953528673
+native_gc_auc,0.7726825396825397

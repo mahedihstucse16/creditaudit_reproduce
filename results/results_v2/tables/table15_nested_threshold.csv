@@ -1,0 +1,10 @@
+Quantity,Default t=0.50,Nested t*
+Expected cost per applicant,1.031,0.565
+Reduction vs default %,—,45.2
+Bootstrap 95% CI on reduction,—,"[41.9, 48.0]"
+Selected threshold,0.50,0.82 (range 0.76–0.85)
+Outer folds with lower cost,—,15/15
+Trivial policy: reject everyone (cost/applicant),0.700,
+Trivial policy: accept everyone (cost/applicant),1.500,
+Pooled-optimum threshold (in-sample),—,0.78
+Pooled-optimum reduction % (in-sample),—,45.7

@@ -1,0 +1,16 @@
+partial    SMOTE             leaky                any  79/120 d2 0.00 d2b 0.66  {'DHL-614': 0.6666666666666666, 'GC-1000': 0.9666666666666667, 'LAR-24K': 1.0, 'WDBC-569': 0.0}
+partial    SMOTE             correct              any   0/120 d2 0.00 d2b 0.00  {'DHL-614': 0.0, 'GC-1000': 0.0, 'LAR-24K': 0.0, 'WDBC-569': 0.0}
+partial    RandomOver        leaky                any  90/120 d2 0.75 d2b 0.00  {'DHL-614': 1.0, 'GC-1000': 1.0, 'LAR-24K': 1.0, 'WDBC-569': 0.0}
+partial    RandomOver        correct              any   0/120 d2 0.00 d2b 0.00  {'DHL-614': 0.0, 'GC-1000': 0.0, 'LAR-24K': 0.0, 'WDBC-569': 0.0}
+kfold      SMOTE             leaky                any 120/120 d2 0.00 d2b 1.00  {'DHL-614': 1.0, 'GC-1000': 1.0, 'LAR-24K': 1.0, 'WDBC-569': 1.0}
+kfold      SMOTE             correct              any   0/120 d2 0.00 d2b 0.00  {'DHL-614': 0.0, 'GC-1000': 0.0, 'LAR-24K': 0.0, 'WDBC-569': 0.0}
+kfold      RandomOver        leaky                any 120/120 d2 1.00 d2b 0.00  {'DHL-614': 1.0, 'GC-1000': 1.0, 'LAR-24K': 1.0, 'WDBC-569': 1.0}
+kfold      RandomOver        correct              any   0/120 d2 0.00 d2b 0.00  {'DHL-614': 0.0, 'GC-1000': 0.0, 'LAR-24K': 0.0, 'WDBC-569': 0.0}
+transform  quantile          leaky_untransformed  any 120/120 d2 0.00 d2b 1.00  {'DHL-614': 1.0, 'GC-1000': 1.0, 'LAR-24K': 1.0, 'WDBC-569': 1.0}
+transform  quantile          leaky                any   1/120 d2 0.00 d2b 0.01  {'DHL-614': 0.03333333333333333, 'GC-1000': 0.0, 'LAR-24K': 0.0, 'WDBC-569': 0.0}
+transform  log1p             leaky_untransformed  any 120/120 d2 0.00 d2b 1.00  {'DHL-614': 1.0, 'GC-1000': 1.0, 'LAR-24K': 1.0, 'WDBC-569': 1.0}
+transform  log1p             leaky                any   1/120 d2 0.00 d2b 0.01  {'DHL-614': 0.03333333333333333, 'GC-1000': 0.0, 'LAR-24K': 0.0, 'WDBC-569': 0.0}
+smote_nc   SMOTE-NC          leaky                any 120/120 d2 0.00 d2b 0.68 d2b_cont 1.00  {'DHL-614': 1.0, 'GC-1000': 1.0, 'LAR-24K': 1.0, 'WDBC-569': 1.0}
+smote_nc   SMOTE-NC          correct              any   9/120 d2 0.00 d2b 0.00 d2b_cont 0.07  {'DHL-614': 0.3, 'GC-1000': 0.0, 'LAR-24K': 0.0, 'WDBC-569': 0.0}
+borderline Borderline-SMOTE  leaky                any 120/120 d2 0.00 d2b 1.00  {'DHL-614': 1.0, 'GC-1000': 1.0, 'LAR-24K': 1.0, 'WDBC-569': 1.0}
+borderline Borderline-SMOTE  correct              any   0/120 d2 0.00 d2b 0.00  {'DHL-614': 0.0, 'GC-1000': 0.0, 'LAR-24K': 0.0, 'WDBC-569': 0.0}

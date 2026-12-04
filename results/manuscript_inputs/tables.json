@@ -1,0 +1,1011 @@
+{
+ "t1_datasets": [
+  {
+   "dataset": "DHL-614",
+   "rows": 614,
+   "columns": 13,
+   "predictors": 11,
+   "numeric": 5,
+   "categorical": 6,
+   "missing_pct": 1.87,
+   "target": "lender's approval decision",
+   "target_meaning": "lender's approval decision",
+   "positive_rate": 0.6873,
+   "rows_modelled": 614,
+   "provenance": "Kaggle / Analytics Vidhya, real applications"
+  },
+  {
+   "dataset": "GC-1000",
+   "rows": 1000,
+   "columns": 21,
+   "predictors": 20,
+   "numeric": 7,
+   "categorical": 13,
+   "missing_pct": 0.0,
+   "target": "realised credit quality",
+   "target_meaning": "realised credit quality",
+   "positive_rate": 0.7,
+   "rows_modelled": 1000,
+   "provenance": "UCI Statlog, real applications (1994)"
+  },
+  {
+   "dataset": "LAR-24K",
+   "rows": 24000,
+   "columns": 7,
+   "predictors": 6,
+   "numeric": 4,
+   "categorical": 2,
+   "missing_pct": 0.0,
+   "target": "rule-generated approval flag",
+   "target_meaning": "rule-generated approval flag",
+   "positive_rate": 0.1639,
+   "rows_modelled": 6000,
+   "provenance": "Kaggle, synthetic (deterministic rule)"
+  }
+ ],
+ "t2_audit": [
+  {
+   "finding": "Deterministic label rule (LAR-24K)",
+   "evidence": "4-term rule reproduces the label on 24,000/24,000 rows (0 mismatches); depth-4 tree with LTI reaches 99.99% hold-out",
+   "consequence": "Any classifier comparison on this set measures rule tracing, not credit-risk learning"
+  },
+  {
+   "finding": "Engineered ratio is rule reconstruction",
+   "evidence": "depth-4 tree: 96.0% without LTI vs 99.99% with LTI",
+   "consequence": "Reported gains from feature engineering are recovery of the generator, not domain insight"
+  },
+  {
+   "finding": "Free-text field carries no signal",
+   "evidence": "70 unique templates over 24,000 rows; chi-square test of template vs label p = 0.652",
+   "consequence": "NLP components on this field cannot contribute; post-hoc narratives about text are unsupportable"
+  },
+  {
+   "finding": "Resample-before-split leakage",
+   "evidence": "38.4\u201349.3% of validation rows duplicated from training; mean inflation 11.7 and 13.8 pp on the two real datasets over 15 splits",
+   "consequence": "Headline accuracies from studies that resample before splitting are not estimates of generalisation"
+  },
+  {
+   "finding": "Disjoint schemas across datasets",
+   "evidence": "0 shared predictor names in all three pairwise comparisons",
+   "consequence": "Zero-shot cross-dataset transfer is undefined; reported transfer AUC reflects arbitrary alignment"
+  }
+ ],
+ "t3_leakage": [
+  {
+   "dataset": "DHL-614",
+   "n_splits": 15,
+   "correct_acc": 0.7789,
+   "leaky_acc": 0.8963,
+   "inflation": "11.7 \u00b1 3.8",
+   "inflation_range": "5.8 to 19.2",
+   "dup_pct": 38.4,
+   "correct_auc": 0.7797,
+   "leaky_auc": 0.9453
+  },
+  {
+   "dataset": "GC-1000",
+   "n_splits": 15,
+   "correct_acc": 0.7453,
+   "leaky_acc": 0.8829,
+   "inflation": "13.8 \u00b1 3.4",
+   "inflation_range": "8.1 to 19.4",
+   "dup_pct": 41.0,
+   "correct_auc": 0.7846,
+   "leaky_auc": 0.9613
+  },
+  {
+   "dataset": "LAR-24K",
+   "n_splits": 15,
+   "correct_acc": 0.9961,
+   "leaky_acc": 0.9981,
+   "inflation": "0.2 \u00b1 0.1",
+   "inflation_range": "0.1 to 0.3",
+   "dup_pct": 49.3,
+   "correct_auc": 0.9999,
+   "leaky_auc": 1.0
+  }
+ ],
+ "t4_baselines": [
+  {
+   "dataset": "DHL-614",
+   "majority": 0.6873,
+   "single_rule": 0.8094,
+   "rule_desc": "approve iff Credit_History = 1 or missing",
+   "tool_rule": "Credit_History: positive iff level in ['1.0', 'MISSING']",
+   "best_model": "RF",
+   "best_auc": 0.771,
+   "best_balacc": 0.6937,
+   "best_acc05": 0.7856,
+   "max_acc05": 0.8095
+  },
+  {
+   "dataset": "GC-1000",
+   "majority": 0.7,
+   "single_rule": 0.717,
+   "rule_desc": "good unless credit_history is 'fully repaid' or 'fully repaid at this bank'",
+   "tool_rule": "credit_history: positive iff level in ['critical', 'delayed', 'repaid']",
+   "best_model": "Stacking",
+   "best_auc": 0.791,
+   "best_balacc": 0.6675,
+   "best_acc05": 0.7577,
+   "max_acc05": 0.7577
+  },
+  {
+   "dataset": "LAR-24K",
+   "majority": 0.8361,
+   "single_rule": 0.8361,
+   "rule_desc": "none beats the majority rate",
+   "tool_rule": "majority class",
+   "best_model": "MLP",
+   "best_auc": 1.0,
+   "best_balacc": 0.9931,
+   "best_acc05": 0.996,
+   "max_acc05": 0.996
+  }
+ ],
+ "t5_panel_auc": [
+  {
+   "model": "Stacking",
+   "DHL-614": "0.7683 \u00b1 0.0322",
+   "GC-1000": "0.7907 \u00b1 0.0249",
+   "LAR-24K": "0.9997 \u00b1 0.0002",
+   "rank_DHL-614": 3.73,
+   "rank_GC-1000": 2.0,
+   "rank_LAR-24K": 1.93
+  },
+  {
+   "model": "SVM-RBF",
+   "DHL-614": "0.7533 \u00b1 0.0428",
+   "GC-1000": "0.7832 \u00b1 0.0240",
+   "LAR-24K": "0.9981 \u00b1 0.0006",
+   "rank_DHL-614": 5.93,
+   "rank_GC-1000": 4.4,
+   "rank_LAR-24K": 6.93
+  },
+  {
+   "model": "RF",
+   "DHL-614": "0.7707 \u00b1 0.0314",
+   "GC-1000": "0.7819 \u00b1 0.0243",
+   "LAR-24K": "0.9995 \u00b1 0.0003",
+   "rank_DHL-614": 3.67,
+   "rank_GC-1000": 5.0,
+   "rank_LAR-24K": 4.0
+  },
+  {
+   "model": "LR",
+   "DHL-614": "0.7544 \u00b1 0.0359",
+   "GC-1000": "0.7816 \u00b1 0.0297",
+   "LAR-24K": "0.9727 \u00b1 0.0025",
+   "rank_DHL-614": 5.8,
+   "rank_GC-1000": 3.87,
+   "rank_LAR-24K": 12.0
+  },
+  {
+   "model": "GBM",
+   "DHL-614": "0.7184 \u00b1 0.0425",
+   "GC-1000": "0.7803 \u00b1 0.0310",
+   "LAR-24K": "0.9994 \u00b1 0.0004",
+   "rank_DHL-614": 10.2,
+   "rank_GC-1000": 5.07,
+   "rank_LAR-24K": 4.93
+  },
+  {
+   "model": "LDA",
+   "DHL-614": "0.7552 \u00b1 0.0378",
+   "GC-1000": "0.7765 \u00b1 0.0308",
+   "LAR-24K": "0.9698 \u00b1 0.0030",
+   "rank_DHL-614": 5.67,
+   "rank_GC-1000": 5.07,
+   "rank_LAR-24K": 13.0
+  },
+  {
+   "model": "HistGB",
+   "DHL-614": "0.7509 \u00b1 0.0333",
+   "GC-1000": "0.7739 \u00b1 0.0324",
+   "LAR-24K": "0.9997 \u00b1 0.0003",
+   "rank_DHL-614": 6.57,
+   "rank_GC-1000": 6.4,
+   "rank_LAR-24K": 3.0
+  },
+  {
+   "model": "ExtraTrees",
+   "DHL-614": "0.7532 \u00b1 0.0348",
+   "GC-1000": "0.7700 \u00b1 0.0229",
+   "LAR-24K": "0.9993 \u00b1 0.0003",
+   "rank_DHL-614": 6.5,
+   "rank_GC-1000": 6.87,
+   "rank_LAR-24K": 5.27
+  },
+  {
+   "model": "AdaBoost",
+   "DHL-614": "0.7594 \u00b1 0.0376",
+   "GC-1000": "0.7543 \u00b1 0.0293",
+   "LAR-24K": "0.9937 \u00b1 0.0019",
+   "rank_DHL-614": 5.87,
+   "rank_GC-1000": 8.73,
+   "rank_LAR-24K": 8.87
+  },
+  {
+   "model": "MLP",
+   "DHL-614": "0.7301 \u00b1 0.0405",
+   "GC-1000": "0.7537 \u00b1 0.0278",
+   "LAR-24K": "0.9998 \u00b1 0.0001",
+   "rank_DHL-614": 8.73,
+   "rank_GC-1000": 7.87,
+   "rank_LAR-24K": 1.93
+  },
+  {
+   "model": "GNB",
+   "DHL-614": "0.7341 \u00b1 0.0339",
+   "GC-1000": "0.7264 \u00b1 0.0343",
+   "LAR-24K": "0.9829 \u00b1 0.0026",
+   "rank_DHL-614": 8.6,
+   "rank_GC-1000": 10.93,
+   "rank_LAR-24K": 10.73
+  },
+  {
+   "model": "kNN",
+   "DHL-614": "0.7470 \u00b1 0.0441",
+   "GC-1000": "0.6947 \u00b1 0.0368",
+   "LAR-24K": "0.9954 \u00b1 0.0019",
+   "rank_DHL-614": 7.07,
+   "rank_GC-1000": 11.87,
+   "rank_LAR-24K": 8.13
+  },
+  {
+   "model": "DT",
+   "DHL-614": "0.6623 \u00b1 0.0308",
+   "GC-1000": "0.6262 \u00b1 0.0425",
+   "LAR-24K": "0.9851 \u00b1 0.0062",
+   "rank_DHL-614": 12.67,
+   "rank_GC-1000": 12.93,
+   "rank_LAR-24K": 10.27
+  }
+ ],
+ "t6_gc_metrics": [
+  {
+   "model": "Stacking",
+   "roc_auc": 0.7907,
+   "pr_auc": 0.8927,
+   "f1": 0.8375,
+   "gmean": 0.6276,
+   "mcc": 0.3802,
+   "bal_acc": 0.6675,
+   "brier": 0.1631
+  },
+  {
+   "model": "SVM-RBF",
+   "roc_auc": 0.7832,
+   "pr_auc": 0.8881,
+   "f1": 0.8345,
+   "gmean": 0.6245,
+   "mcc": 0.3701,
+   "bal_acc": 0.664,
+   "brier": 0.1653
+  },
+  {
+   "model": "RF",
+   "roc_auc": 0.7819,
+   "pr_auc": 0.8855,
+   "f1": 0.8407,
+   "gmean": 0.5426,
+   "mcc": 0.3386,
+   "bal_acc": 0.6271,
+   "brier": 0.1661
+  },
+  {
+   "model": "LR",
+   "roc_auc": 0.7816,
+   "pr_auc": 0.8887,
+   "f1": 0.7804,
+   "gmean": 0.7157,
+   "mcc": 0.4036,
+   "bal_acc": 0.7162,
+   "brier": 0.1899
+  },
+  {
+   "model": "GBM",
+   "roc_auc": 0.7803,
+   "pr_auc": 0.8861,
+   "f1": 0.8337,
+   "gmean": 0.6333,
+   "mcc": 0.3751,
+   "bal_acc": 0.669,
+   "brier": 0.1669
+  },
+  {
+   "model": "LDA",
+   "roc_auc": 0.7765,
+   "pr_auc": 0.8842,
+   "f1": 0.8288,
+   "gmean": 0.6482,
+   "mcc": 0.3776,
+   "bal_acc": 0.6756,
+   "brier": 0.1706
+  },
+  {
+   "model": "HistGB",
+   "roc_auc": 0.7739,
+   "pr_auc": 0.8775,
+   "f1": 0.8153,
+   "gmean": 0.6716,
+   "mcc": 0.3769,
+   "bal_acc": 0.6857,
+   "brier": 0.1823
+  },
+  {
+   "model": "ExtraTrees",
+   "roc_auc": 0.77,
+   "pr_auc": 0.8772,
+   "f1": 0.8359,
+   "gmean": 0.5843,
+   "mcc": 0.3465,
+   "bal_acc": 0.643,
+   "brier": 0.1687
+  },
+  {
+   "model": "AdaBoost",
+   "roc_auc": 0.7543,
+   "pr_auc": 0.873,
+   "f1": 0.8161,
+   "gmean": 0.5864,
+   "mcc": 0.2985,
+   "bal_acc": 0.633,
+   "brier": 0.2023
+  },
+  {
+   "model": "MLP",
+   "roc_auc": 0.7537,
+   "pr_auc": 0.8652,
+   "f1": 0.8143,
+   "gmean": 0.6444,
+   "mcc": 0.3478,
+   "bal_acc": 0.6671,
+   "brier": 0.2199
+  },
+  {
+   "model": "GNB",
+   "roc_auc": 0.7264,
+   "pr_auc": 0.8385,
+   "f1": 0.7181,
+   "gmean": 0.6568,
+   "mcc": 0.3285,
+   "bal_acc": 0.6717,
+   "brier": 0.2905
+  },
+  {
+   "model": "kNN",
+   "roc_auc": 0.6947,
+   "pr_auc": 0.8072,
+   "f1": 0.8163,
+   "gmean": 0.5478,
+   "mcc": 0.2698,
+   "bal_acc": 0.6129,
+   "brier": 0.1975
+  },
+  {
+   "model": "DT",
+   "roc_auc": 0.6262,
+   "pr_auc": 0.7593,
+   "f1": 0.7815,
+   "gmean": 0.6031,
+   "mcc": 0.2561,
+   "bal_acc": 0.6262,
+   "brier": 0.3087
+  }
+ ],
+ "t6b_dhl_metrics": [
+  {
+   "model": "RF",
+   "roc_auc": 0.7707,
+   "pr_auc": 0.8593,
+   "f1": 0.8574,
+   "gmean": 0.6474,
+   "mcc": 0.4679,
+   "bal_acc": 0.6937,
+   "brier": 0.1589
+  },
+  {
+   "model": "Stacking",
+   "roc_auc": 0.7683,
+   "pr_auc": 0.859,
+   "f1": 0.8622,
+   "gmean": 0.6494,
+   "mcc": 0.4832,
+   "bal_acc": 0.6976,
+   "brier": 0.1585
+  },
+  {
+   "model": "AdaBoost",
+   "roc_auc": 0.7594,
+   "pr_auc": 0.8487,
+   "f1": 0.8745,
+   "gmean": 0.6509,
+   "mcc": 0.531,
+   "bal_acc": 0.7063,
+   "brier": 0.1891
+  },
+  {
+   "model": "LDA",
+   "roc_auc": 0.7552,
+   "pr_auc": 0.844,
+   "f1": 0.8763,
+   "gmean": 0.65,
+   "mcc": 0.5389,
+   "bal_acc": 0.7069,
+   "brier": 0.1561
+  },
+  {
+   "model": "LR",
+   "roc_auc": 0.7544,
+   "pr_auc": 0.84,
+   "f1": 0.8273,
+   "gmean": 0.6722,
+   "mcc": 0.4094,
+   "bal_acc": 0.6935,
+   "brier": 0.1746
+  },
+  {
+   "model": "SVM-RBF",
+   "roc_auc": 0.7533,
+   "pr_auc": 0.8434,
+   "f1": 0.8576,
+   "gmean": 0.6545,
+   "mcc": 0.4718,
+   "bal_acc": 0.6978,
+   "brier": 0.1608
+  },
+  {
+   "model": "ExtraTrees",
+   "roc_auc": 0.7532,
+   "pr_auc": 0.8443,
+   "f1": 0.8384,
+   "gmean": 0.6542,
+   "mcc": 0.4176,
+   "bal_acc": 0.6869,
+   "brier": 0.1739
+  },
+  {
+   "model": "HistGB",
+   "roc_auc": 0.7509,
+   "pr_auc": 0.8485,
+   "f1": 0.812,
+   "gmean": 0.6668,
+   "mcc": 0.3808,
+   "bal_acc": 0.6839,
+   "brier": 0.189
+  },
+  {
+   "model": "kNN",
+   "roc_auc": 0.747,
+   "pr_auc": 0.8214,
+   "f1": 0.8591,
+   "gmean": 0.6621,
+   "mcc": 0.4781,
+   "bal_acc": 0.7026,
+   "brier": 0.1695
+  },
+  {
+   "model": "GNB",
+   "roc_auc": 0.7341,
+   "pr_auc": 0.8223,
+   "f1": 0.8658,
+   "gmean": 0.6524,
+   "mcc": 0.4974,
+   "bal_acc": 0.7017,
+   "brier": 0.1827
+  },
+  {
+   "model": "MLP",
+   "roc_auc": 0.7301,
+   "pr_auc": 0.8192,
+   "f1": 0.8399,
+   "gmean": 0.6528,
+   "mcc": 0.422,
+   "bal_acc": 0.6872,
+   "brier": 0.1819
+  },
+  {
+   "model": "GBM",
+   "roc_auc": 0.7184,
+   "pr_auc": 0.8186,
+   "f1": 0.8541,
+   "gmean": 0.6427,
+   "mcc": 0.453,
+   "bal_acc": 0.6892,
+   "brier": 0.1728
+  },
+  {
+   "model": "DT",
+   "roc_auc": 0.6623,
+   "pr_auc": 0.7678,
+   "f1": 0.785,
+   "gmean": 0.65,
+   "mcc": 0.3245,
+   "bal_acc": 0.6623,
+   "brier": 0.2931
+  }
+ ],
+ "t6c_lar_metrics": [
+  {
+   "model": "MLP",
+   "roc_auc": 0.9998,
+   "pr_auc": 0.9993,
+   "f1": 0.9878,
+   "gmean": 0.9931,
+   "mcc": 0.9854,
+   "bal_acc": 0.9931,
+   "brier": 0.0038
+  },
+  {
+   "model": "Stacking",
+   "roc_auc": 0.9997,
+   "pr_auc": 0.9988,
+   "f1": 0.9814,
+   "gmean": 0.9889,
+   "mcc": 0.9777,
+   "bal_acc": 0.989,
+   "brier": 0.0045
+  },
+  {
+   "model": "HistGB",
+   "roc_auc": 0.9997,
+   "pr_auc": 0.9985,
+   "f1": 0.9785,
+   "gmean": 0.9897,
+   "mcc": 0.9743,
+   "bal_acc": 0.9898,
+   "brier": 0.0057
+  },
+  {
+   "model": "RF",
+   "roc_auc": 0.9995,
+   "pr_auc": 0.9976,
+   "f1": 0.9789,
+   "gmean": 0.9884,
+   "mcc": 0.9748,
+   "bal_acc": 0.9885,
+   "brier": 0.0072
+  },
+  {
+   "model": "GBM",
+   "roc_auc": 0.9994,
+   "pr_auc": 0.9968,
+   "f1": 0.9739,
+   "gmean": 0.9861,
+   "mcc": 0.9688,
+   "bal_acc": 0.9861,
+   "brier": 0.008
+  },
+  {
+   "model": "ExtraTrees",
+   "roc_auc": 0.9993,
+   "pr_auc": 0.9965,
+   "f1": 0.9675,
+   "gmean": 0.9795,
+   "mcc": 0.9613,
+   "bal_acc": 0.9796,
+   "brier": 0.0133
+  },
+  {
+   "model": "SVM-RBF",
+   "roc_auc": 0.9981,
+   "pr_auc": 0.9911,
+   "f1": 0.948,
+   "gmean": 0.9672,
+   "mcc": 0.9379,
+   "bal_acc": 0.9675,
+   "brier": 0.0125
+  },
+  {
+   "model": "kNN",
+   "roc_auc": 0.9954,
+   "pr_auc": 0.9756,
+   "f1": 0.9345,
+   "gmean": 0.9581,
+   "mcc": 0.9219,
+   "bal_acc": 0.9586,
+   "brier": 0.0161
+  },
+  {
+   "model": "AdaBoost",
+   "roc_auc": 0.9937,
+   "pr_auc": 0.9578,
+   "f1": 0.9027,
+   "gmean": 0.9501,
+   "mcc": 0.8848,
+   "bal_acc": 0.9508,
+   "brier": 0.1291
+  },
+  {
+   "model": "DT",
+   "roc_auc": 0.9851,
+   "pr_auc": 0.9556,
+   "f1": 0.9754,
+   "gmean": 0.985,
+   "mcc": 0.9706,
+   "bal_acc": 0.9851,
+   "brier": 0.0081
+  },
+  {
+   "model": "GNB",
+   "roc_auc": 0.9829,
+   "pr_auc": 0.909,
+   "f1": 0.5442,
+   "gmean": 0.8194,
+   "mcc": 0.501,
+   "bal_acc": 0.8357,
+   "brier": 0.256
+  },
+  {
+   "model": "LR",
+   "roc_auc": 0.9727,
+   "pr_auc": 0.8707,
+   "f1": 0.7597,
+   "gmean": 0.9201,
+   "mcc": 0.7236,
+   "bal_acc": 0.9206,
+   "brier": 0.0701
+  },
+  {
+   "model": "LDA",
+   "roc_auc": 0.9698,
+   "pr_auc": 0.8657,
+   "f1": 0.7395,
+   "gmean": 0.8097,
+   "mcc": 0.6988,
+   "bal_acc": 0.8232,
+   "brier": 0.0556
+  }
+ ],
+ "t7_stats": [
+  {
+   "dataset": "DHL-614",
+   "k": 13,
+   "N": 15,
+   "chi2": 75.0,
+   "df": 12,
+   "p": "3.74e-11",
+   "cd": 4.71,
+   "best": "RF",
+   "best_auc": 0.7707,
+   "runner_up": "Stacking",
+   "delta_auc": 0.0024,
+   "nb_t": 0.31,
+   "nb_p": 0.759,
+   "n_within_cd": 9,
+   "n_not_sep": 11
+  },
+  {
+   "dataset": "GC-1000",
+   "k": 13,
+   "N": 15,
+   "chi2": 130.1,
+   "df": 12,
+   "p": "5.89e-22",
+   "cd": 4.71,
+   "best": "Stacking",
+   "best_auc": 0.7907,
+   "runner_up": "SVM-RBF",
+   "delta_auc": 0.0076,
+   "nb_t": 1.25,
+   "nb_p": 0.232,
+   "n_within_cd": 7,
+   "n_not_sep": 9
+  },
+  {
+   "dataset": "LAR-24K",
+   "k": 13,
+   "N": 15,
+   "chi2": 172.1,
+   "df": 12,
+   "p": "1.79e-30",
+   "cd": 4.71,
+   "best": "MLP",
+   "best_auc": 0.9998,
+   "runner_up": "Stacking",
+   "delta_auc": 0.0001,
+   "nb_t": 0.8,
+   "nb_p": 0.439,
+   "n_within_cd": 6,
+   "n_not_sep": 5
+  }
+ ],
+ "t8_resampling": [
+  {
+   "sampler": "ADASYN",
+   "wins": 0,
+   "losses": 5,
+   "none": 13,
+   "mean_delta_pp": -0.73,
+   "ci_lo": -0.9,
+   "ci_hi": -0.55
+  },
+  {
+   "sampler": "NearMiss",
+   "wins": 0,
+   "losses": 13,
+   "none": 5,
+   "mean_delta_pp": -5.66,
+   "ci_lo": -6.07,
+   "ci_hi": -5.22
+  },
+  {
+   "sampler": "RandomOver",
+   "wins": 0,
+   "losses": 2,
+   "none": 16,
+   "mean_delta_pp": -0.34,
+   "ci_lo": -0.5,
+   "ci_hi": -0.18
+  },
+  {
+   "sampler": "RandomUnder",
+   "wins": 0,
+   "losses": 4,
+   "none": 14,
+   "mean_delta_pp": -0.26,
+   "ci_lo": -0.46,
+   "ci_hi": -0.06
+  },
+  {
+   "sampler": "SMOTE",
+   "wins": 0,
+   "losses": 2,
+   "none": 16,
+   "mean_delta_pp": -0.38,
+   "ci_lo": -0.57,
+   "ci_hi": -0.19
+  },
+  {
+   "sampler": "SMOTETomek",
+   "wins": 0,
+   "losses": 2,
+   "none": 16,
+   "mean_delta_pp": -0.42,
+   "ci_lo": -0.61,
+   "ci_hi": -0.23
+  }
+ ],
+ "t8_meta": {
+  "n": 108,
+  "wins": 0,
+  "losses": 28,
+  "none": 80,
+  "pooled": -1.3,
+  "pooled_ci": [
+   -1.42,
+   -1.18
+  ],
+  "real_only": -1.0,
+  "real_only_ci": [
+   -1.13,
+   -0.87
+  ]
+ },
+ "t9_calibration": [
+  {
+   "dataset": "DHL-614",
+   "model": "LR",
+   "brier_none": 0.1535,
+   "brier_platt": 0.1534,
+   "brier_iso": 0.1538,
+   "pct_platt": -0.0,
+   "folds_improved": "7/15",
+   "nb_p": 0.973,
+   "auc_none": 0.754,
+   "auc_platt": 0.754
+  },
+  {
+   "dataset": "DHL-614",
+   "model": "RF",
+   "brier_none": 0.1582,
+   "brier_platt": 0.1556,
+   "brier_iso": 0.1539,
+   "pct_platt": -1.6,
+   "folds_improved": "12/15",
+   "nb_p": 0.285,
+   "auc_none": 0.7738,
+   "auc_platt": 0.7778
+  },
+  {
+   "dataset": "DHL-614",
+   "model": "HistGB",
+   "brier_none": 0.1803,
+   "brier_platt": 0.1604,
+   "brier_iso": 0.1565,
+   "pct_platt": -11.0,
+   "folds_improved": "15/15",
+   "nb_p": 0.002,
+   "auc_none": 0.7507,
+   "auc_platt": 0.7622
+  },
+  {
+   "dataset": "GC-1000",
+   "model": "LR",
+   "brier_none": 0.1672,
+   "brier_platt": 0.1659,
+   "brier_iso": 0.1679,
+   "pct_platt": -0.8,
+   "folds_improved": "11/15",
+   "nb_p": 0.437,
+   "auc_none": 0.7815,
+   "auc_platt": 0.7834
+  },
+  {
+   "dataset": "GC-1000",
+   "model": "RF",
+   "brier_none": 0.1659,
+   "brier_platt": 0.1636,
+   "brier_iso": 0.1647,
+   "pct_platt": -1.4,
+   "folds_improved": "12/15",
+   "nb_p": 0.114,
+   "auc_none": 0.7821,
+   "auc_platt": 0.7874
+  },
+  {
+   "dataset": "GC-1000",
+   "model": "HistGB",
+   "brier_none": 0.1791,
+   "brier_platt": 0.168,
+   "brier_iso": 0.1684,
+   "pct_platt": -6.2,
+   "folds_improved": "13/15",
+   "nb_p": 0.101,
+   "auc_none": 0.7727,
+   "auc_platt": 0.7779
+  },
+  {
+   "dataset": "LAR-24K",
+   "model": "LR",
+   "brier_none": 0.05,
+   "brier_platt": 0.0502,
+   "brier_iso": 0.0502,
+   "pct_platt": 0.3,
+   "folds_improved": "3/15",
+   "nb_p": 0.048,
+   "auc_none": 0.9729,
+   "auc_platt": 0.9728
+  },
+  {
+   "dataset": "LAR-24K",
+   "model": "RF",
+   "brier_none": 0.0074,
+   "brier_platt": 0.0064,
+   "brier_iso": 0.0065,
+   "pct_platt": -13.0,
+   "folds_improved": "14/15",
+   "nb_p": 0.103,
+   "auc_none": 0.9996,
+   "auc_platt": 0.9995
+  },
+  {
+   "dataset": "LAR-24K",
+   "model": "HistGB",
+   "brier_none": 0.0055,
+   "brier_platt": 0.0043,
+   "brier_iso": 0.0045,
+   "pct_platt": -21.3,
+   "folds_improved": "12/15",
+   "nb_p": 0.08,
+   "auc_none": 0.9997,
+   "auc_platt": 0.9998
+  }
+ ],
+ "t10_cost": {
+  "matrix": "UCI German Credit official: bad-as-good=5, good-as-bad=1",
+  "t_default": 0.5,
+  "cost_default": 1.0313333333333334,
+  "t_star": 0.82,
+  "cost_star": 0.565,
+  "reduction": 45.2,
+  "per_app_default": 1.031,
+  "per_app_star": 0.565,
+  "cost_reject_all": 0.7,
+  "cost_accept_all": 1.5,
+  "theoretical": 0.563,
+  "vs_best_trivial": 19.285714285714285
+ },
+ "t11_schema": {
+  "sizes": {
+   "DHL-614": 11,
+   "GC-1000": 20,
+   "LAR-24K": 6
+  },
+  "overlap": {
+   "DHL-614 & GC-1000": [],
+   "DHL-614 & LAR-24K": [],
+   "GC-1000 & LAR-24K": []
+  },
+  "transfer": {
+   "auc_naive_alignment": 0.4922761904761905,
+   "auc_random_alignment": 0.497622619047619,
+   "random_sd": 0.00669443953528673,
+   "auc_native_target": 0.7726825396825397
+  }
+ },
+ "t12_importance": {
+  "DHL-614": [
+   {
+    "feature": "Credit_History",
+    "mean": 0.26056204181373877,
+    "std": 0.04067832561805485
+   },
+   {
+    "feature": "Property_Area",
+    "mean": 0.009602678975472881,
+    "std": 0.008294667104856353
+   },
+   {
+    "feature": "ApplicantIncome",
+    "mean": 0.007756358041451702,
+    "std": 0.013715824788395085
+   },
+   {
+    "feature": "CoapplicantIncome",
+    "mean": 0.003656439496787045,
+    "std": 0.016011625495421476
+   },
+   {
+    "feature": "LoanAmount",
+    "mean": 0.003507104715358822,
+    "std": 0.01292718067600505
+   }
+  ],
+  "GC-1000": [
+   {
+    "feature": "checking_balance",
+    "mean": 0.11827160493827162,
+    "std": 0.028213461816359146
+   },
+   {
+    "feature": "months_loan_duration",
+    "mean": 0.027446208112874747,
+    "std": 0.011933130481849288
+   },
+   {
+    "feature": "savings_balance",
+    "mean": 0.020370370370370358,
+    "std": 0.00949761732452844
+   },
+   {
+    "feature": "amount",
+    "mean": 0.01368253968253963,
+    "std": 0.009304802080131392
+   },
+   {
+    "feature": "installment_plan",
+    "mean": 0.01101058201058196,
+    "std": 0.0033623800916249397
+   }
+  ],
+  "LAR-24K": [
+   {
+    "feature": "Employment_Status",
+    "mean": 0.31368590573793576,
+    "std": 0.015474998703837216
+   },
+   {
+    "feature": "Credit_Score",
+    "mean": 0.26145623815154756,
+    "std": 0.013363275602147975
+   },
+   {
+    "feature": "DTI_Ratio",
+    "mean": 0.053759783771608755,
+    "std": 0.006200557225228615
+   },
+   {
+    "feature": "Loan_Amount",
+    "mean": 0.051609737785535945,
+    "std": 0.006401654084668679
+   },
+   {
+    "feature": "Income",
+    "mean": 0.018777183399966205,
+    "std": 0.00216923572470039
+   }
+  ]
+ }
+}

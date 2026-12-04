@@ -1,0 +1,4 @@
+Dataset,Rows,Cols,Preds,Num,Cat,Missing_pct,Positive_rate,Target,Positive,Rows_modelled
+DHL-614,614,13,11,5,6,1.87,0.6873,lender's approval decision,approved (Y),614
+GC-1000,1000,21,20,7,13,0.0,0.7,realised credit quality,good (default==1),1000
+LAR-24K,24000,7,6,4,2,0.0,0.1639,rule-generated approval flag,Approved,6000

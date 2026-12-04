@@ -1,0 +1,149 @@
+{
+ "reps": 30,
+ "by_case": {
+  "DHL-614|full|shared": {
+   "interpolated_total": 755,
+   "flagged": 30,
+   "runs": 30,
+   "rate": 1.0,
+   "lo": 0.886486605238548,
+   "hi": 1.0
+  },
+  "DHL-614|full|independent": {
+   "interpolated_total": 819,
+   "flagged": 30,
+   "runs": 30,
+   "rate": 1.0,
+   "lo": 0.886486605238548,
+   "hi": 1.0
+  },
+  "DHL-614|partial|shared": {
+   "interpolated_total": 0,
+   "flagged": 0,
+   "runs": 30,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.11351339476145204
+  },
+  "DHL-614|partial|independent": {
+   "interpolated_total": 63,
+   "flagged": 20,
+   "runs": 30,
+   "rate": 0.6666666666666666,
+   "lo": 0.4878005150467802,
+   "hi": 0.8076950200327357
+  },
+  "GC-1000|full|shared": {
+   "interpolated_total": 1355,
+   "flagged": 30,
+   "runs": 30,
+   "rate": 1.0,
+   "lo": 0.886486605238548,
+   "hi": 1.0
+  },
+  "GC-1000|full|independent": {
+   "interpolated_total": 1473,
+   "flagged": 30,
+   "runs": 30,
+   "rate": 1.0,
+   "lo": 0.886486605238548,
+   "hi": 1.0
+  },
+  "GC-1000|partial|shared": {
+   "interpolated_total": 5,
+   "flagged": 0,
+   "runs": 30,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.11351339476145204
+  },
+  "GC-1000|partial|independent": {
+   "interpolated_total": 191,
+   "flagged": 29,
+   "runs": 30,
+   "rate": 0.9666666666666667,
+   "lo": 0.8332960885388428,
+   "hi": 0.9940914096838022
+  },
+  "LAR-24K|full|shared": {
+   "interpolated_total": 14061,
+   "flagged": 30,
+   "runs": 30,
+   "rate": 1.0,
+   "lo": 0.886486605238548,
+   "hi": 1.0
+  },
+  "LAR-24K|full|independent": {
+   "interpolated_total": 14139,
+   "flagged": 30,
+   "runs": 30,
+   "rate": 1.0,
+   "lo": 0.886486605238548,
+   "hi": 1.0
+  },
+  "LAR-24K|partial|shared": {
+   "interpolated_total": 5694,
+   "flagged": 30,
+   "runs": 30,
+   "rate": 1.0,
+   "lo": 0.886486605238548,
+   "hi": 1.0
+  },
+  "LAR-24K|partial|independent": {
+   "interpolated_total": 5796,
+   "flagged": 30,
+   "runs": 30,
+   "rate": 1.0,
+   "lo": 0.886486605238548,
+   "hi": 1.0
+  },
+  "WDBC-569|full|shared": {
+   "interpolated_total": 514,
+   "flagged": 30,
+   "runs": 30,
+   "rate": 1.0,
+   "lo": 0.886486605238548,
+   "hi": 1.0
+  },
+  "WDBC-569|full|independent": {
+   "interpolated_total": 572,
+   "flagged": 30,
+   "runs": 30,
+   "rate": 1.0,
+   "lo": 0.886486605238548,
+   "hi": 1.0
+  }
+ },
+ "shared": {
+  "interpolated_per_run": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "total": 1,
+  "runs": 10
+ },
+ "independent": {
+  "interpolated_per_run": [
+   8,
+   9,
+   7,
+   3,
+   9,
+   4,
+   10,
+   5,
+   5,
+   7
+  ],
+  "total": 67,
+  "runs": 10
+ }
+}

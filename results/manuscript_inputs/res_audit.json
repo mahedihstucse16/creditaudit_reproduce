@@ -1,0 +1,91 @@
+{
+ "rule": {
+  "n": 24000,
+  "accuracy": 1.0,
+  "mismatches": 0,
+  "min_cs_approved": 551,
+  "max_dti_approved": 49.99,
+  "max_lti_approved": 0.5995800694500525,
+  "unemployed_n": 12007,
+  "unemployed_approved": 0,
+  "approval_rate": 0.163875,
+  "text_templates": 70,
+  "text_chi2_p": 0.6519877212696006,
+  "tree_depth2_acc": 0.8877083333333333,
+  "tree_depth3_acc": 0.9410416666666667,
+  "tree_depth4_acc": 0.9601388888888889,
+  "tree_depth5_acc": 0.958125,
+  "tree_withLTI_depth3_acc": 0.96,
+  "tree_withLTI_depth4_acc": 0.9998611111111111,
+  "tree_withLTI_depth5_acc": 0.9997916666666666
+ },
+ "leakage": {
+  "DHL-614": {
+   "n_splits": 15,
+   "correct_acc": 0.7788617886178861,
+   "correct_auc": 0.7796697626418988,
+   "leaky_acc": 0.8962524654832347,
+   "leaky_auc": 0.9452567693744164,
+   "inflation_pp": 11.739067686534854,
+   "inflation_sd": 3.817974430078536,
+   "inflation_min": 5.830567181411461,
+   "inflation_max": 19.209121085293702,
+   "dup_frac": 0.3842209072978304
+  },
+  "GC-1000": {
+   "n_splits": 15,
+   "correct_acc": 0.7453333333333332,
+   "correct_auc": 0.7845714285714287,
+   "leaky_acc": 0.8828571428571428,
+   "leaky_auc": 0.9612993197278911,
+   "inflation_pp": 13.75238095238095,
+   "inflation_sd": 3.399951408787861,
+   "inflation_min": 8.071428571428573,
+   "inflation_max": 19.35714285714285,
+   "dup_frac": 0.4095238095238095
+  },
+  "LAR-24K": {
+   "n_splits": 15,
+   "correct_acc": 0.9960555555555556,
+   "correct_auc": 0.9999255173756026,
+   "leaky_acc": 0.998131306839417,
+   "leaky_auc": 0.9999985017965817,
+   "inflation_pp": 0.2075751283861423,
+   "inflation_sd": 0.05330631313745589,
+   "inflation_min": 0.13808863834559038,
+   "inflation_max": 0.31742348739669524,
+   "dup_frac": 0.49302769818529135
+  }
+ },
+ "baselines": {
+  "DHL-614": {
+   "majority": 0.6872964169381107,
+   "single_rule": 0.8094462540716613,
+   "rule_desc": "approve iff Credit_History = 1"
+  },
+  "GC-1000": {
+   "majority": 0.7,
+   "single_rule": 0.696,
+   "rule_desc": "good iff checking_balance != \"< 0 DM\""
+  },
+  "LAR-24K": {
+   "majority": 0.836125,
+   "single_rule": 1.0,
+   "rule_desc": "the four-term generating rule"
+  }
+ },
+ "schema_overlap": {
+  "DHL-614 & GC-1000": [],
+  "DHL-614 & LAR-24K": [],
+  "GC-1000 & LAR-24K": []
+ },
+ "schema_sizes": {
+  "DHL-614": 11,
+  "GC-1000": 20,
+  "LAR-24K": 6
+ },
+ "null_transfer": {
+  "gc_majority": 0.7,
+  "binom_p_at_0.715": 0.31700726215201325
+ }
+}

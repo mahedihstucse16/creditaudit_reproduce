@@ -1,0 +1,48 @@
+{
+ "d3": {
+  "n": 13,
+  "severities": [
+   "ok"
+  ],
+  "summary": "no resampler found in the estimator graph"
+ },
+ "d4": {
+  "DHL-614": {
+   "majority": 0.6872964169381107,
+   "best_rule_acc": 0.8094462540716613,
+   "rule": "Credit_History == 1 -> positive"
+  },
+  "GC-1000": {
+   "majority": 0.7,
+   "best_rule_acc": 0.71,
+   "rule": "credit_history_fully repaid == 0 -> positive"
+  },
+  "LAR-24K": {
+   "majority": 0.8361666666666666,
+   "best_rule_acc": 0.8361666666666666,
+   "rule": "majority class"
+  }
+ },
+ "d5": {
+  "SMOTE (Table II)": {
+   "sev": "critical",
+   "fit": 10,
+   "n": 11
+  },
+  "NearMiss (Table III)": {
+   "sev": "critical",
+   "fit": 11,
+   "n": 11
+  },
+  "SMOTETomek (Table IV)": {
+   "sev": "critical",
+   "fit": 11,
+   "n": 11
+  },
+  "RandomOver (Table V)": {
+   "sev": "ok",
+   "fit": 5,
+   "n": 11
+  }
+ }
+}

@@ -1,0 +1,6 @@
+,Cost per applicant,vs default t=0.50 (%),vs best trivial policy (%)
+accept everyone,1.5,45.442792501616026,114.28571428571428
+default t = 0.50,1.0313333333333334,0.0,47.33333333333336
+reject everyone,0.7,-32.12669683257919,0.0
+theoretical t = 0.833 (no search),0.563,-45.41047188106012,-19.571428571428573
+nested t* (manuscript method),0.565,-45.21654815772463,-19.285714285714285

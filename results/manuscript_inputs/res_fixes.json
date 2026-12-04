@@ -1,0 +1,81 @@
+{
+ "nested_threshold": {
+  "folds": 15,
+  "t_star_mean": 0.8153333333333335,
+  "t_star_min": 0.76,
+  "t_star_max": 0.85,
+  "cost05_per_app": 1.0313333333333334,
+  "coststar_per_app": 0.565,
+  "reduction_pooled": 45.216548157724624,
+  "reduction_mean": 44.24393216298751,
+  "ci": [
+   41.93215130638381,
+   48.00261025758138
+  ],
+  "folds_improved": 15,
+  "t_pooled": 0.78,
+  "cost_reject_all": 0.7,
+  "cost_accept_all": 1.5
+ },
+ "friedman_across": {
+  "k": 13,
+  "N": 3,
+  "chi2": 19.472527472527474,
+  "df": 12,
+  "p": 0.07774528763470016,
+  "cd": 10.533837360813923,
+  "mean_ranks": {
+   "AdaBoost": 6.666666666666667,
+   "DT": 12.0,
+   "ExtraTrees": 6.0,
+   "GBM": 6.0,
+   "GNB": 10.333333333333334,
+   "HistGB": 5.0,
+   "LDA": 7.0,
+   "LR": 7.666666666666667,
+   "MLP": 7.333333333333333,
+   "RF": 2.3333333333333335,
+   "SVM-RBF": 7.666666666666667,
+   "Stacking": 2.3333333333333335,
+   "kNN": 10.666666666666666
+  },
+  "max_rank_gap": 10.333333333333334
+ },
+ "threshold_policies": [
+  {
+   "policy": "accept everyone",
+   "cost": 1.5,
+   "vs_default_pct": 45.442792501616026,
+   "vs_best_trivial_pct": 114.28571428571428
+  },
+  {
+   "policy": "default t = 0.50",
+   "cost": 1.0313333333333334,
+   "vs_default_pct": 0.0,
+   "vs_best_trivial_pct": 47.33333333333336
+  },
+  {
+   "policy": "reject everyone",
+   "cost": 0.7,
+   "vs_default_pct": -32.12669683257919,
+   "vs_best_trivial_pct": 0.0
+  },
+  {
+   "policy": "theoretical t = 0.833 (no search)",
+   "cost": 0.563,
+   "vs_default_pct": -45.41047188106012,
+   "vs_best_trivial_pct": -19.571428571428573
+  },
+  {
+   "policy": "nested t* (manuscript method)",
+   "cost": 0.565,
+   "vs_default_pct": -45.21654815772463,
+   "vs_best_trivial_pct": -19.285714285714285
+  }
+ ],
+ "theoretical": {
+  "Cost per applicant": 0.563,
+  "vs default t=0.50 (%)": -45.41047188106012,
+  "vs best trivial policy (%)": -19.571428571428573
+ }
+}

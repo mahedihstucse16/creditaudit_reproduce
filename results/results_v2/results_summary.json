@@ -1,0 +1,1735 @@
+{
+ "table2": [
+  {
+   "Dataset": "DHL-614",
+   "Rows": 614,
+   "Cols": 13,
+   "Preds": 11,
+   "Num": 5,
+   "Cat": 6,
+   "Missing_pct": 1.87,
+   "Positive_rate": 0.6873,
+   "Target": "lender's approval decision",
+   "Positive": "approved (Y)",
+   "Rows_modelled": 614
+  },
+  {
+   "Dataset": "GC-1000",
+   "Rows": 1000,
+   "Cols": 21,
+   "Preds": 20,
+   "Num": 7,
+   "Cat": 13,
+   "Missing_pct": 0.0,
+   "Positive_rate": 0.7,
+   "Target": "realised credit quality",
+   "Positive": "good (default==1)",
+   "Rows_modelled": 1000
+  },
+  {
+   "Dataset": "LAR-24K",
+   "Rows": 24000,
+   "Cols": 7,
+   "Preds": 6,
+   "Num": 4,
+   "Cat": 2,
+   "Missing_pct": 0.0,
+   "Positive_rate": 0.1639,
+   "Target": "rule-generated approval flag",
+   "Positive": "Approved",
+   "Rows_modelled": 6000
+  }
+ ],
+ "C1_rule": {
+  "mismatches": 0,
+  "tree_acc_with_lti": 0.9998611111111111,
+  "tree_acc_without_lti": 0.9601388888888889,
+  "ablation": {
+   "employed": 3932,
+   "credit": 3303,
+   "lti": 1313,
+   "dti": 961
+  },
+  "text_templates": 70,
+  "text_chi2_p": 0.6519877212696006
+ },
+ "C1_leak": {
+  "DHL-614": {
+   "Splits": 15,
+   "Leak-free acc": 0.7788617886178861,
+   "Leaky acc": 0.8962524654832347,
+   "Inflation pp (mean)": 11.739067686534854,
+   "Inflation pp (sd)": 3.817974430078536,
+   "min pp": 5.830567181411461,
+   "max pp": 19.209121085293702,
+   "Duplicated test rows %": 38.422090729783044,
+   "Leak-free AUC": 0.7796697626418988,
+   "Leaky AUC": 0.9452567693744164,
+   "max |kappa-(2acc-1)| leaky": 0.00010934692548736358
+  },
+  "GC-1000": {
+   "Splits": 15,
+   "Leak-free acc": 0.7453333333333332,
+   "Leaky acc": 0.8828571428571428,
+   "Inflation pp (mean)": 13.75238095238095,
+   "Inflation pp (sd)": 3.399951408787861,
+   "min pp": 8.071428571428573,
+   "max pp": 19.35714285714285,
+   "Duplicated test rows %": 40.95238095238095,
+   "Leak-free AUC": 0.7845714285714287,
+   "Leaky AUC": 0.9612993197278911,
+   "max |kappa-(2acc-1)| leaky": 1.1102230246251565e-16
+  },
+  "LAR-24K": {
+   "Splits": 15,
+   "Leak-free acc": 0.9960555555555556,
+   "Leaky acc": 0.998131306839417,
+   "Inflation pp (mean)": 0.2075751283861423,
+   "Inflation pp (sd)": 0.05330631313745589,
+   "min pp": 0.13808863834559038,
+   "max pp": 0.31742348739669524,
+   "Duplicated test rows %": 49.302769818529136,
+   "Leak-free AUC": 0.9999255173756026,
+   "Leaky AUC": 0.9999985017965817,
+   "max |kappa-(2acc-1)| leaky": 4.9303838789427346e-09
+  }
+ },
+ "C1_baselines": {
+  "DHL-614": {
+   "Majority": 0.6872964169381107,
+   "Best 1-rule acc": 0.8094462540716613,
+   "Rule": "Credit_History: positive iff level in ['1.0', 'MISSING']",
+   "Best model (AUC)": "RF (0.771)",
+   "Best model bal.acc": 0.6937130344715484,
+   "Best model acc @0.5": 0.7855835443600337,
+   "Max acc @0.5 over all 13 models": 0.809462881514061
+  },
+  "GC-1000": {
+   "Majority": 0.7,
+   "Best 1-rule acc": 0.717,
+   "Rule": "credit_history: positive iff level in ['critical', 'delayed', 'repaid']",
+   "Best model (AUC)": "Stacking (0.791)",
+   "Best model bal.acc": 0.6675396825396827,
+   "Best model acc @0.5": 0.7576666666666667,
+   "Max acc @0.5 over all 13 models": 0.7576666666666667
+  },
+  "LAR-24K": {
+   "Majority": 0.836125,
+   "Best 1-rule acc": 0.836125,
+   "Rule": "majority class",
+   "Best model (AUC)": "MLP (1.000)",
+   "Best model bal.acc": 0.9931129913078363,
+   "Best model acc @0.5": 0.9960000000000001,
+   "Max acc @0.5 over all 13 models": 0.9960000000000001
+  }
+ },
+ "C1_transfer": {
+  "shared": {
+   "DHL-614 & GC-1000": [],
+   "DHL-614 & LAR-24K": [],
+   "GC-1000 & LAR-24K": []
+  },
+  "position_aligned_auc": 0.4922761904761905,
+  "random_alignment_mean": 0.497622619047619,
+  "random_alignment_sd": 0.00669443953528673,
+  "native_gc_auc": 0.7726825396825397
+ },
+ "C2_checks": [
+  {
+   "Check": "D1",
+   "Input": "DHL-614",
+   "Severity": "ok",
+   "Detail": "holdout_acc=0.8216; rule=None"
+  },
+  {
+   "Check": "D2",
+   "Input": "DHL-614",
+   "Severity": "ok",
+   "Detail": "dup_fraction=0.0000"
+  },
+  {
+   "Check": "D2b",
+   "Input": "DHL-614",
+   "Severity": "ok",
+   "Detail": "interpolated_fraction=0.0000"
+  },
+  {
+   "Check": "D4",
+   "Input": "DHL-614",
+   "Severity": "warn",
+   "Detail": "majority=0.6873; best_rule_acc=0.8094; rule=Credit_History: positive iff level in ['1.0', 'MISSING']"
+  },
+  {
+   "Check": "D1",
+   "Input": "GC-1000",
+   "Severity": "ok",
+   "Detail": "holdout_acc=0.7067; rule=None"
+  },
+  {
+   "Check": "D2",
+   "Input": "GC-1000",
+   "Severity": "ok",
+   "Detail": "dup_fraction=0.0000"
+  },
+  {
+   "Check": "D2b",
+   "Input": "GC-1000",
+   "Severity": "ok",
+   "Detail": "interpolated_fraction=0.0000"
+  },
+  {
+   "Check": "D4",
+   "Input": "GC-1000",
+   "Severity": "warn",
+   "Detail": "majority=0.7000; best_rule_acc=0.7170; rule=credit_history: positive iff level in ['critical', 'delayed', 'repaid']"
+  },
+  {
+   "Check": "D1",
+   "Input": "LAR-24K",
+   "Severity": "critical",
+   "Detail": "holdout_acc=0.9999; rule=Employment_Status_unemployed <= 0.5 AND Credit_Score > 550.5 AND (Income/Loan_Amount) > 1.667 AND DTI_Ratio <= 50.02"
+  },
+  {
+   "Check": "D2",
+   "Input": "LAR-24K",
+   "Severity": "ok",
+   "Detail": "dup_fraction=0.0000"
+  },
+  {
+   "Check": "D2b",
+   "Input": "LAR-24K",
+   "Severity": "ok",
+   "Detail": "interpolated_fraction=0.0000"
+  },
+  {
+   "Check": "D4",
+   "Input": "LAR-24K",
+   "Severity": "warn",
+   "Detail": "majority=0.8361; best_rule_acc=0.8361; rule=majority class"
+  },
+  {
+   "Check": "D3",
+   "Input": "benchmark pipeline (no sampler)",
+   "Severity": "ok",
+   "Detail": "[]"
+  },
+  {
+   "Check": "D3",
+   "Input": "sampler enclosed in pipeline",
+   "Severity": "ok",
+   "Detail": "[]"
+  },
+  {
+   "Check": "D3",
+   "Input": "bare sampler",
+   "Severity": "critical",
+   "Detail": "['BareSampler']"
+  },
+  {
+   "Check": "D6",
+   "Input": "10 folds x 108 contrasts",
+   "Severity": "critical",
+   "Detail": "min Holm-adjusted p=2.11e-01; folds needed=13"
+  },
+  {
+   "Check": "D6",
+   "Input": "30 folds x 108 contrasts",
+   "Severity": "ok",
+   "Detail": "min Holm-adjusted p=2.01e-07; folds needed=13"
+  },
+  {
+   "Check": "D7",
+   "Input": "three study schemas",
+   "Severity": "critical",
+   "Detail": "{'DHL-614 & GC-1000': 0, 'DHL-614 & LAR-24K': 0, 'GC-1000 & LAR-24K': 0}"
+  },
+  {
+   "Check": "D5",
+   "Input": "DHL-614: leaky-arm table (15 rows)",
+   "Severity": "critical",
+   "Detail": "15/15 rows satisfy kappa=2a-1; max dev 0.010"
+  },
+  {
+   "Check": "D5",
+   "Input": "GC-1000: leaky-arm table (15 rows)",
+   "Severity": "critical",
+   "Detail": "15/15 rows satisfy kappa=2a-1; max dev 0.010"
+  },
+  {
+   "Check": "D5",
+   "Input": "LAR-24K: leaky-arm table (15 rows)",
+   "Severity": "critical",
+   "Detail": "15/15 rows satisfy kappa=2a-1; max dev 0.010"
+  }
+ ],
+ "C2_eval": {
+  "d5": [
+   {
+    "pi": 0.5,
+    "flag_rate": 1.0
+   },
+   {
+    "pi": 0.55,
+    "flag_rate": 0.9925
+   },
+   {
+    "pi": 0.6,
+    "flag_rate": 0.4975
+   },
+   {
+    "pi": 0.65,
+    "flag_rate": 0.0425
+   },
+   {
+    "pi": 0.7,
+    "flag_rate": 0.0
+   },
+   {
+    "pi": 0.75,
+    "flag_rate": 0.0
+   },
+   {
+    "pi": 0.8,
+    "flag_rate": 0.0
+   }
+  ],
+  "d2_injection": [
+   {
+    "injected": 0.0,
+    "detected": 0.0,
+    "reported_acc": 77.0
+   },
+   {
+    "injected": 5.0,
+    "detected": 5.0,
+    "reported_acc": 78.66666666666666
+   },
+   {
+    "injected": 10.0,
+    "detected": 10.0,
+    "reported_acc": 80.0
+   },
+   {
+    "injected": 20.0,
+    "detected": 20.0,
+    "reported_acc": 80.33333333333333
+   },
+   {
+    "injected": 30.0,
+    "detected": 30.0,
+    "reported_acc": 83.0
+   },
+   {
+    "injected": 40.0,
+    "detected": 40.0,
+    "reported_acc": 85.33333333333334
+   },
+   {
+    "injected": 50.0,
+    "detected": 50.0,
+    "reported_acc": 87.33333333333333
+   }
+  ],
+  "d2_scaling": [
+   {
+    "rows": 1000,
+    "ms": 24.90979599997445
+   },
+   {
+    "rows": 4000,
+    "ms": 46.4917519999517
+   },
+   {
+    "rows": 8000,
+    "ms": 75.2840999999762
+   },
+   {
+    "rows": 24000,
+    "ms": 185.5792940000356
+   },
+   {
+    "rows": 72000,
+    "ms": 295.94105299997864
+   }
+  ],
+  "prop1_max_err": 2.2898349882893854e-16
+ },
+ "C3": {
+  "table11": [
+   {
+    "Dataset": "DHL-614",
+    "k/N": "13/15",
+    "Friedman chi2": 74.96098186481038,
+    "p": "3.74e-11",
+    "CD(0.05)": 4.710875280541383,
+    "Best": "RF",
+    "Best AUC": 0.7707358705965517,
+    "Runner-up": "Stacking",
+    "dAUC": 0.0024268942844793973,
+    "NB t": 0.3128238077976567,
+    "NB p": 0.7590258950153987,
+    "models within CD of best (Nemenyi)": 9,
+    "models NOT separable from best (NB, Holm)": 11
+   },
+   {
+    "Dataset": "GC-1000",
+    "k/N": "13/15",
+    "Friedman chi2": 130.1010989010989,
+    "p": "5.89e-22",
+    "CD(0.05)": 4.710875280541383,
+    "Best": "Stacking",
+    "Best AUC": 0.7907142857142857,
+    "Runner-up": "SVM-RBF",
+    "dAUC": 0.00756349206349205,
+    "NB t": 1.2492921109740063,
+    "NB p": 0.23204251653277175,
+    "models within CD of best (Nemenyi)": 7,
+    "models NOT separable from best (NB, Holm)": 9
+   },
+   {
+    "Dataset": "LAR-24K",
+    "k/N": "13/15",
+    "Friedman chi2": 172.08791208791206,
+    "p": "1.79e-30",
+    "CD(0.05)": 4.710875280541383,
+    "Best": "MLP",
+    "Best AUC": 0.9998443090347214,
+    "Runner-up": "Stacking",
+    "dAUC": 9.674744688292769e-05,
+    "NB t": 0.7957723921427071,
+    "NB p": 0.4394493820598332,
+    "models within CD of best (Nemenyi)": 6,
+    "models NOT separable from best (NB, Holm)": 5
+   }
+  ],
+  "friedman_across": {
+   "chi2": 19.472527472527474,
+   "p": 0.07774528763470016,
+   "cd": 10.533837360813923,
+   "max_rank_diff": 10.333333333333334
+  },
+  "mean_auc": {
+   "DHL-614": {
+    "LR": 0.7543603478278401,
+    "LDA": 0.7552359027281629,
+    "GNB": 0.734119092981322,
+    "kNN": 0.7470112939462786,
+    "SVM-RBF": 0.753321879359031,
+    "DT": 0.6623334542993985,
+    "RF": 0.7707358705965517,
+    "ExtraTrees": 0.7531697204297824,
+    "AdaBoost": 0.7593790440152669,
+    "GBM": 0.7183854873483357,
+    "HistGB": 0.7509411159875559,
+    "MLP": 0.7301184963414066,
+    "Stacking": 0.7683089763120723
+   },
+   "GC-1000": {
+    "LR": 0.781611111111111,
+    "LDA": 0.7765317460317461,
+    "GNB": 0.7263968253968255,
+    "kNN": 0.6947023809523809,
+    "SVM-RBF": 0.7831507936507937,
+    "DT": 0.6261904761904762,
+    "RF": 0.7819166666666667,
+    "ExtraTrees": 0.7700317460317462,
+    "AdaBoost": 0.7543095238095238,
+    "GBM": 0.7803015873015874,
+    "HistGB": 0.7739047619047618,
+    "MLP": 0.7536984126984126,
+    "Stacking": 0.7907142857142857
+   },
+   "LAR-24K": {
+    "LR": 0.9727497692170277,
+    "LDA": 0.9697661899471015,
+    "GNB": 0.9829134750590306,
+    "kNN": 0.9954475623194189,
+    "SVM-RBF": 0.99814384833386,
+    "DT": 0.9850910020030744,
+    "RF": 0.999530634984752,
+    "ExtraTrees": 0.9993036299417377,
+    "AdaBoost": 0.993744579813729,
+    "GBM": 0.9993649471084214,
+    "HistGB": 0.9996733008716107,
+    "MLP": 0.9998443090347214,
+    "Stacking": 0.9997475615878385
+   }
+  }
+ },
+ "C4_resampling": {
+  "table12": [
+   {
+    "Strategy": "ADASYN",
+    "Wins": 0,
+    "Losses": 5,
+    "No effect": 13,
+    "Mean dAUC (pp)": -0.7269801524315391,
+    "CI low": -0.900647617160294,
+    "CI high": -0.5497616139201579
+   },
+   {
+    "Strategy": "NearMiss",
+    "Wins": 0,
+    "Losses": 13,
+    "No effect": 5,
+    "Mean dAUC (pp)": -5.658578022816443,
+    "CI low": -6.07439116244779,
+    "CI high": -5.224053927411183
+   },
+   {
+    "Strategy": "RandomOver",
+    "Wins": 0,
+    "Losses": 2,
+    "No effect": 16,
+    "Mean dAUC (pp)": -0.33850628999354765,
+    "CI low": -0.5016573954197251,
+    "CI high": -0.18106607120019352
+   },
+   {
+    "Strategy": "RandomUnder",
+    "Wins": 0,
+    "Losses": 4,
+    "No effect": 14,
+    "Mean dAUC (pp)": -0.25885992991848716,
+    "CI low": -0.4574944567829557,
+    "CI high": -0.06291158752258001
+   },
+   {
+    "Strategy": "SMOTE",
+    "Wins": 0,
+    "Losses": 2,
+    "No effect": 16,
+    "Mean dAUC (pp)": -0.37688992034164764,
+    "CI low": -0.5729361444285508,
+    "CI high": -0.18839436512660004
+   },
+   {
+    "Strategy": "SMOTETomek",
+    "Wins": 0,
+    "Losses": 2,
+    "No effect": 16,
+    "Mean dAUC (pp)": -0.4217859845723995,
+    "CI low": -0.6066380042187222,
+    "CI high": -0.23208469096810516
+   }
+  ],
+  "pooled": -1.2969333833456773,
+  "ci": [
+   -1.4178170782823398,
+   -1.1784798052108234
+  ],
+  "wins": 0,
+  "losses": 28,
+  "n": 108,
+  "real_only": {
+   "mean": -1.0008307246525345,
+   "ci": [
+    -1.1310083557425514,
+    -0.8725885443607083
+   ]
+  },
+  "by_dataset": {
+   "DHL-614": {
+    "ADASYN": -0.8327103633476179,
+    "NearMiss": -1.9607508432972838,
+    "RandomOver": -0.23573390594804425,
+    "RandomUnder": -0.3478129293402772,
+    "SMOTE": -0.4297433660823755,
+    "SMOTETomek": -0.5512992983968222
+   },
+   "GC-1000": {
+    "ADASYN": -1.1370701058201067,
+    "NearMiss": -4.103439153439154,
+    "RandomOver": -0.7174272486772492,
+    "RandomUnder": -0.3109457671957679,
+    "SMOTE": -0.6862433862433868,
+    "SMOTETomek": -0.6967923280423287
+   },
+   "LAR-24K": {
+    "ADASYN": -0.21115998812689266,
+    "NearMiss": -10.91154407171289,
+    "RandomOver": -0.062357715355349515,
+    "RandomUnder": -0.11782109321941668,
+    "SMOTE": -0.014683008699180787,
+    "SMOTETomek": -0.017266327278047604
+   }
+  },
+  "by_classifier": {
+   "LR": {
+    "ADASYN": -0.4451216239885652,
+    "NearMiss": -6.52752571016877,
+    "RandomOver": -0.3508298303473354,
+    "RandomUnder": -0.5232748474143457,
+    "SMOTE": -0.3573444646160846,
+    "SMOTETomek": -0.4645500430768354
+   },
+   "DT": {
+    "ADASYN": -0.11939629831611548,
+    "NearMiss": -3.7309029169077452,
+    "RandomOver": 0.1494372753493972,
+    "RandomUnder": -0.043236842366933294,
+    "SMOTE": 0.47966790618719335,
+    "SMOTETomek": 0.6325382489797718
+   },
+   "kNN": {
+    "ADASYN": -1.3711409927292293,
+    "NearMiss": -5.0707506886903815,
+    "RandomOver": -1.1165023822681521,
+    "RandomUnder": 0.14688574158121515,
+    "SMOTE": -0.7162498955952481,
+    "SMOTETomek": -0.7673529309865398
+   },
+   "GNB": {
+    "ADASYN": -1.2534324625321085,
+    "NearMiss": -7.213728715491487,
+    "RandomOver": -0.43396412275413093,
+    "RandomUnder": -0.10158947709128889,
+    "SMOTE": -1.0455117129896112,
+    "SMOTETomek": -1.0875169465299073
+   },
+   "RF": {
+    "ADASYN": -0.5927699728652792,
+    "NearMiss": -6.259659014242405,
+    "RandomOver": -0.15335741148979495,
+    "RandomUnder": -0.49435669789290876,
+    "SMOTE": -0.3908158638765715,
+    "SMOTETomek": -0.5728511737439792
+   },
+   "HistGB": {
+    "ADASYN": -0.580019564157937,
+    "NearMiss": -5.14890109139787,
+    "RandomOver": -0.1258212684512695,
+    "RandomUnder": -0.5375874563266619,
+    "SMOTE": -0.23108549115956412,
+    "SMOTETomek": -0.27098306207690726
+   }
+  },
+  "winners": []
+ },
+ "C4_calibration": [
+  {
+   "Dataset": "DHL-614",
+   "Model": "LR",
+   "Brier raw": 0.15345579933073192,
+   "Platt": 0.1534135254615469,
+   "Isotonic": 0.15382054968144795,
+   "Platt change %": -0.027547912408247142,
+   "folds improved": "7/15",
+   "NB p (Platt vs raw)": 0.9729783702027291,
+   "AUC raw": 0.7539861216641401,
+   "AUC Platt": 0.7540153551299063
+  },
+  {
+   "Dataset": "DHL-614",
+   "Model": "RF",
+   "Brier raw": 0.1581847478786263,
+   "Platt": 0.1555768042515308,
+   "Isotonic": 0.1538510909771084,
+   "Platt change %": -1.648669459015446,
+   "folds improved": "12/15",
+   "NB p (Platt vs raw)": 0.2850755186354539,
+   "AUC raw": 0.7737700554805819,
+   "AUC Platt": 0.7778156111747443
+  },
+  {
+   "Dataset": "DHL-614",
+   "Model": "HistGB",
+   "Brier raw": 0.1803104313215354,
+   "Platt": 0.16044569831516683,
+   "Isotonic": 0.15649407110679087,
+   "Platt change %": -11.016962724106133,
+   "folds improved": "15/15",
+   "NB p (Platt vs raw)": 0.0021766281033642424,
+   "AUC raw": 0.7506718215851342,
+   "AUC Platt": 0.7622085568370397
+  },
+  {
+   "Dataset": "GC-1000",
+   "Model": "LR",
+   "Brier raw": 0.16723566244092355,
+   "Platt": 0.16587908596168044,
+   "Isotonic": 0.1679037748100577,
+   "Platt change %": -0.8111765513664566,
+   "folds improved": "11/15",
+   "NB p (Platt vs raw)": 0.4368562718904807,
+   "AUC raw": 0.7815,
+   "AUC Platt": 0.7833650793650794
+  },
+  {
+   "Dataset": "GC-1000",
+   "Model": "RF",
+   "Brier raw": 0.16589263333333332,
+   "Platt": 0.16364300098971218,
+   "Isotonic": 0.16467334674979625,
+   "Platt change %": -1.3560773003710922,
+   "folds improved": "12/15",
+   "NB p (Platt vs raw)": 0.11442392119170985,
+   "AUC raw": 0.7821309523809524,
+   "AUC Platt": 0.787436507936508
+  },
+  {
+   "Dataset": "GC-1000",
+   "Model": "HistGB",
+   "Brier raw": 0.17905987564531836,
+   "Platt": 0.1679556352925094,
+   "Isotonic": 0.16838252574677445,
+   "Platt change %": -6.201411853320065,
+   "folds improved": "13/15",
+   "NB p (Platt vs raw)": 0.10058762085242855,
+   "AUC raw": 0.7726825396825397,
+   "AUC Platt": 0.7779126984126984
+  },
+  {
+   "Dataset": "LAR-24K",
+   "Model": "LR",
+   "Brier raw": 0.05002968723542832,
+   "Platt": 0.05019343321085819,
+   "Isotonic": 0.05016089399953585,
+   "Platt change %": 0.32729761962995385,
+   "folds improved": "3/15",
+   "NB p (Platt vs raw)": 0.04789807477296557,
+   "AUC raw": 0.9728982766004073,
+   "AUC Platt": 0.9727786484023573
+  },
+  {
+   "Dataset": "LAR-24K",
+   "Model": "RF",
+   "Brier raw": 0.007390122222222224,
+   "Platt": 0.006431172588647881,
+   "Isotonic": 0.006478669036317534,
+   "Platt change %": -12.97609978209512,
+   "folds improved": "14/15",
+   "NB p (Platt vs raw)": 0.10278392523300649,
+   "AUC raw": 0.9995748962930242,
+   "AUC Platt": 0.9994794728378047
+  },
+  {
+   "Dataset": "LAR-24K",
+   "Model": "HistGB",
+   "Brier raw": 0.005497480644514165,
+   "Platt": 0.0043290586225623595,
+   "Isotonic": 0.004463564075662322,
+   "Platt change %": -21.25377236421473,
+   "folds improved": "12/15",
+   "NB p (Platt vs raw)": 0.08011198562064951,
+   "AUC raw": 0.9997015053686752,
+   "AUC Platt": 0.9997901857209877
+  }
+ ],
+ "C4_threshold": {
+  "cost_default": 1.0313333333333334,
+  "cost_nested": 0.565,
+  "reduction_pct": 45.216548157724624,
+  "ci": [
+   41.93215130638381,
+   48.00261025758138
+  ],
+  "t_mean": 0.8153333333333335,
+  "t_min": 0.76,
+  "t_max": 0.85,
+  "folds_lower": 15,
+  "folds": 15,
+  "cost_reject_all": 0.7,
+  "cost_accept_all": 1.5,
+  "t_pooled": 0.78
+ },
+ "perm_importance": [
+  {
+   "Dataset": "DHL-614",
+   "Attribute": "Credit_History",
+   "dAUC": 0.26056204181373877,
+   "SD": 0.04067832561805485
+  },
+  {
+   "Dataset": "DHL-614",
+   "Attribute": "Property_Area",
+   "dAUC": 0.009602678975472881,
+   "SD": 0.008294667104856353
+  },
+  {
+   "Dataset": "DHL-614",
+   "Attribute": "ApplicantIncome",
+   "dAUC": 0.007756358041451702,
+   "SD": 0.013715824788395085
+  },
+  {
+   "Dataset": "DHL-614",
+   "Attribute": "CoapplicantIncome",
+   "dAUC": 0.003656439496787045,
+   "SD": 0.016011625495421476
+  },
+  {
+   "Dataset": "DHL-614",
+   "Attribute": "LoanAmount",
+   "dAUC": 0.003507104715358822,
+   "SD": 0.01292718067600505
+  },
+  {
+   "Dataset": "GC-1000",
+   "Attribute": "checking_balance",
+   "dAUC": 0.11827160493827162,
+   "SD": 0.028213461816359146
+  },
+  {
+   "Dataset": "GC-1000",
+   "Attribute": "months_loan_duration",
+   "dAUC": 0.027446208112874747,
+   "SD": 0.011933130481849288
+  },
+  {
+   "Dataset": "GC-1000",
+   "Attribute": "savings_balance",
+   "dAUC": 0.020370370370370358,
+   "SD": 0.00949761732452844
+  },
+  {
+   "Dataset": "GC-1000",
+   "Attribute": "amount",
+   "dAUC": 0.01368253968253963,
+   "SD": 0.009304802080131392
+  },
+  {
+   "Dataset": "GC-1000",
+   "Attribute": "installment_plan",
+   "dAUC": 0.01101058201058196,
+   "SD": 0.0033623800916249397
+  },
+  {
+   "Dataset": "LAR-24K",
+   "Attribute": "Employment_Status",
+   "dAUC": 0.31368590573793576,
+   "SD": 0.015474998703837216
+  },
+  {
+   "Dataset": "LAR-24K",
+   "Attribute": "Credit_Score",
+   "dAUC": 0.26145623815154756,
+   "SD": 0.013363275602147975
+  },
+  {
+   "Dataset": "LAR-24K",
+   "Attribute": "DTI_Ratio",
+   "dAUC": 0.053759783771608755,
+   "SD": 0.006200557225228615
+  },
+  {
+   "Dataset": "LAR-24K",
+   "Attribute": "Loan_Amount",
+   "dAUC": 0.051609737785535945,
+   "SD": 0.006401654084668679
+  },
+  {
+   "Dataset": "LAR-24K",
+   "Attribute": "Income",
+   "dAUC": 0.018777183399966205,
+   "SD": 0.00216923572470039
+  }
+ ],
+ "stress": {
+  "threshold": {
+   "accept everyone": {
+    "Cost per applicant": 1.5,
+    "vs default t=0.50 (%)": 45.442792501616026,
+    "vs best trivial policy (%)": 114.28571428571428
+   },
+   "default t = 0.50": {
+    "Cost per applicant": 1.0313333333333334,
+    "vs default t=0.50 (%)": 0.0,
+    "vs best trivial policy (%)": 47.33333333333336
+   },
+   "reject everyone": {
+    "Cost per applicant": 0.7,
+    "vs default t=0.50 (%)": -32.12669683257919,
+    "vs best trivial policy (%)": 0.0
+   },
+   "theoretical t = 0.833 (no search)": {
+    "Cost per applicant": 0.563,
+    "vs default t=0.50 (%)": -45.41047188106012,
+    "vs best trivial policy (%)": -19.571428571428573
+   },
+   "nested t* (manuscript method)": {
+    "Cost per applicant": 0.565,
+    "vs default t=0.50 (%)": -45.21654815772463,
+    "vs best trivial policy (%)": -19.285714285714285
+   }
+  },
+  "leak_vs_detectors": [
+   {
+    "Dataset": "DHL-614",
+    "Leak created by": "none (clean split)",
+    "Leak-free acc": NaN,
+    "Leaky acc": NaN,
+    "Inflation (pp)": NaN,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 0.0,
+    "D2b verdict": "ok",
+    "Caught by D2 or D2b": "no",
+    "D5 max |kappa-(2a-1)|": NaN
+   },
+   {
+    "Dataset": "DHL-614",
+    "Leak created by": "RandomOver",
+    "Leak-free acc": 0.7718157181571814,
+    "Leaky acc": 0.8978303747534516,
+    "Inflation (pp)": 12.60146565962702,
+    "D2 exact copies %": 39.1715976331361,
+    "D2 verdict": "critical",
+    "D2b interpolated %": 0.0,
+    "D2b verdict": "ok",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 0.00011306674706956787
+   },
+   {
+    "Dataset": "DHL-614",
+    "Leak created by": "SMOTE",
+    "Leak-free acc": 0.7712737127371272,
+    "Leaky acc": 0.8437869822485206,
+    "Inflation (pp)": 7.251326951139337,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 14.63510848126233,
+    "D2b verdict": "critical",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 0.0003608530067350513
+   },
+   {
+    "Dataset": "DHL-614",
+    "Leak created by": "ADASYN",
+    "Leak-free acc": 0.7615176151761517,
+    "Leaky acc": 0.8461538461538463,
+    "Inflation (pp)": 8.463623097769457,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 16.015779092702168,
+    "D2b verdict": "critical",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 0.00018881909391665896
+   },
+   {
+    "Dataset": "DHL-614",
+    "Leak created by": "SMOTETomek",
+    "Leak-free acc": 0.7799457994579946,
+    "Leaky acc": 0.8568431629442873,
+    "Inflation (pp)": 7.689736348629273,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 14.449576283731888,
+    "D2b verdict": "critical",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 0.00041815818356205625
+   },
+   {
+    "Dataset": "GC-1000",
+    "Leak created by": "none (clean split)",
+    "Leak-free acc": NaN,
+    "Leaky acc": NaN,
+    "Inflation (pp)": NaN,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 0.0,
+    "D2b verdict": "ok",
+    "Caught by D2 or D2b": "no",
+    "D5 max |kappa-(2a-1)|": NaN
+   },
+   {
+    "Dataset": "GC-1000",
+    "Leak created by": "RandomOver",
+    "Leak-free acc": 0.743,
+    "Leaky acc": 0.8714285714285716,
+    "Inflation (pp)": 12.842857142857156,
+    "D2 exact copies %": 40.57142857142858,
+    "D2 verdict": "critical",
+    "D2b interpolated %": 3.571428571428571,
+    "D2b verdict": "critical",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 1.1102230246251565e-16
+   },
+   {
+    "Dataset": "GC-1000",
+    "Leak created by": "SMOTE",
+    "Leak-free acc": 0.7423333333333333,
+    "Leaky acc": 0.8447619047619048,
+    "Inflation (pp)": 10.242857142857154,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 17.785714285714285,
+    "D2b verdict": "critical",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 1.1102230246251565e-16
+   },
+   {
+    "Dataset": "GC-1000",
+    "Leak created by": "ADASYN",
+    "Leak-free acc": 0.7486666666666667,
+    "Leaky acc": 0.8404761904761903,
+    "Inflation (pp)": 9.180952380952355,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 18.142857142857142,
+    "D2b verdict": "critical",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 1.1102230246251565e-16
+   },
+   {
+    "Dataset": "GC-1000",
+    "Leak created by": "SMOTETomek",
+    "Leak-free acc": 0.7406666666666665,
+    "Leaky acc": 0.8453233540253663,
+    "Inflation (pp)": 10.465668735869983,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 17.86822232252868,
+    "D2b verdict": "critical",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 0.00010825053579299748
+   },
+   {
+    "Dataset": "LAR-24K",
+    "Leak created by": "none (clean split)",
+    "Leak-free acc": NaN,
+    "Leaky acc": NaN,
+    "Inflation (pp)": NaN,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 0.0,
+    "D2b verdict": "ok",
+    "Caught by D2 or D2b": "no",
+    "D5 max |kappa-(2a-1)|": NaN
+   },
+   {
+    "Dataset": "LAR-24K",
+    "Leak created by": "RandomOver",
+    "Leak-free acc": 0.992111111111111,
+    "Leaky acc": 0.9968111609367215,
+    "Inflation (pp)": 0.4700049825610453,
+    "D2 exact copies %": 49.16791230692576,
+    "D2 verdict": "critical",
+    "D2b interpolated %": 0.0,
+    "D2b verdict": "ok",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 5.195285712744635e-08
+   },
+   {
+    "Dataset": "LAR-24K",
+    "Leak created by": "SMOTE",
+    "Leak-free acc": 0.9913333333333334,
+    "Leaky acc": 0.9955156950672647,
+    "Inflation (pp)": 0.41823617339312724,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 24.94602225543929,
+    "D2b verdict": "critical",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 9.67313202870912e-08
+   },
+   {
+    "Dataset": "LAR-24K",
+    "Leak created by": "ADASYN",
+    "Leak-free acc": 0.9894444444444445,
+    "Leaky acc": 0.9930908486962299,
+    "Inflation (pp)": 0.3646404251785418,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 29.722637435641914,
+    "D2b verdict": "critical",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 1.533826459176879e-07
+   },
+   {
+    "Dataset": "LAR-24K",
+    "Leak created by": "SMOTETomek",
+    "Leak-free acc": 0.9912222222222221,
+    "Leaky acc": 0.9946502293493193,
+    "Inflation (pp)": 0.34280071270972323,
+    "D2 exact copies %": 0.0,
+    "D2 verdict": "ok",
+    "D2b interpolated %": 24.601487884284808,
+    "D2b verdict": "critical",
+    "Caught by D2 or D2b": "yes",
+    "D5 max |kappa-(2a-1)|": 1.637700061118963e-07
+   }
+  ],
+  "thresholded": [
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "LR",
+    "Arm": "unweighted",
+    "ROC-AUC": 0.7539861216641401,
+    "Bal.acc": 0.7057066686323653,
+    "G-mean": 0.6491147843307837,
+    "MCC": 0.5338518979764545,
+    "F1": 0.8750803552100602,
+    "Brier": 0.15345579933073192,
+    "NB p: G-mean vs unweighted": NaN,
+    "NB p: G-mean vs class-weighted": 0.2802853564605003,
+    "NB p: G-mean vs threshold shift": 0.30252869127404447
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "LR",
+    "Arm": "unweighted, t = base rate",
+    "ROC-AUC": 0.7539861216641401,
+    "Bal.acc": 0.6936702238250226,
+    "G-mean": 0.6707660558466562,
+    "MCC": 0.4130418885073713,
+    "F1": 0.8295027599024892,
+    "Brier": 0.15345579933073192,
+    "NB p: G-mean vs unweighted": 0.30252869127404447,
+    "NB p: G-mean vs class-weighted": 0.8004886947728569,
+    "NB p: G-mean vs threshold shift": NaN
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "LR",
+    "Arm": "class-weighted",
+    "ROC-AUC": 0.7543603478278401,
+    "Bal.acc": 0.6935108699350185,
+    "G-mean": 0.6721632832118456,
+    "MCC": 0.4094052464636271,
+    "F1": 0.8273490554922276,
+    "Brier": 0.1745956402685226,
+    "NB p: G-mean vs unweighted": 0.2802853564605003,
+    "NB p: G-mean vs class-weighted": NaN,
+    "NB p: G-mean vs threshold shift": 0.8004886947728569
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "LR",
+    "Arm": "RandomOver",
+    "ROC-AUC": 0.7479922972337832,
+    "Bal.acc": 0.6840922819870188,
+    "G-mean": 0.666619797159292,
+    "MCC": 0.37995548458168327,
+    "F1": 0.8114865310947668,
+    "Brier": 0.1767273461770705,
+    "NB p: G-mean vs unweighted": 0.46658863084273905,
+    "NB p: G-mean vs class-weighted": 0.6610923342851902,
+    "NB p: G-mean vs threshold shift": 0.73533160975363
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "LR",
+    "Arm": "SMOTE",
+    "ROC-AUC": 0.7485992570667493,
+    "Bal.acc": 0.6786761965244937,
+    "G-mean": 0.6606720163394464,
+    "MCC": 0.36841312865690734,
+    "F1": 0.8079270656919887,
+    "Brier": 0.1772689829537013,
+    "NB p: G-mean vs unweighted": 0.6513324441014297,
+    "NB p: G-mean vs class-weighted": 0.39398253122388105,
+    "NB p: G-mean vs threshold shift": 0.5141188293173569
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "RF",
+    "Arm": "unweighted",
+    "ROC-AUC": 0.7737700554805819,
+    "Bal.acc": 0.6982622657700058,
+    "G-mean": 0.655002541974513,
+    "MCC": 0.47217158300858186,
+    "F1": 0.8580211925542041,
+    "Brier": 0.1581847478786263,
+    "NB p: G-mean vs unweighted": NaN,
+    "NB p: G-mean vs class-weighted": 0.3292712536241552,
+    "NB p: G-mean vs threshold shift": 0.1685388163753803
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "RF",
+    "Arm": "unweighted, t = base rate",
+    "ROC-AUC": 0.7737700554805819,
+    "Bal.acc": 0.6965468346582898,
+    "G-mean": 0.6894959542663446,
+    "MCC": 0.3854620057335411,
+    "F1": 0.7960223527420432,
+    "Brier": 0.1581847478786263,
+    "NB p: G-mean vs unweighted": 0.1685388163753803,
+    "NB p: G-mean vs class-weighted": 0.11104774347989296,
+    "NB p: G-mean vs threshold shift": NaN
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "RF",
+    "Arm": "class-weighted",
+    "ROC-AUC": 0.7707358705965517,
+    "Bal.acc": 0.6937130344715484,
+    "G-mean": 0.6473918955572949,
+    "MCC": 0.46786513038633615,
+    "F1": 0.8574287528942769,
+    "Brier": 0.1588971341542979,
+    "NB p: G-mean vs unweighted": 0.3292712536241552,
+    "NB p: G-mean vs class-weighted": NaN,
+    "NB p: G-mean vs threshold shift": 0.11104774347989296
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "RF",
+    "Arm": "RandomOver",
+    "ROC-AUC": 0.7695945494707105,
+    "Bal.acc": 0.6960537089329659,
+    "G-mean": 0.6639307183646875,
+    "MCC": 0.43864323291417856,
+    "F1": 0.8446539179106476,
+    "Brier": 0.16494053978408635,
+    "NB p: G-mean vs unweighted": 0.5367747530713634,
+    "NB p: G-mean vs class-weighted": 0.2850690870510926,
+    "NB p: G-mean vs threshold shift": 0.21691086843035062
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "RF",
+    "Arm": "SMOTE",
+    "ROC-AUC": 0.7603979468530553,
+    "Bal.acc": 0.6889104926721026,
+    "G-mean": 0.6579896658766871,
+    "MCC": 0.4170218539247271,
+    "F1": 0.8375257476616508,
+    "Brier": 0.1672522644275623,
+    "NB p: G-mean vs unweighted": 0.8293282055883986,
+    "NB p: G-mean vs class-weighted": 0.4561102613661676,
+    "NB p: G-mean vs threshold shift": 0.1527781636386026
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "HistGB",
+    "Arm": "unweighted",
+    "ROC-AUC": 0.7506718215851342,
+    "Bal.acc": 0.6868355466343081,
+    "G-mean": 0.6563955368603949,
+    "MCC": 0.41280924213288284,
+    "F1": 0.8350740669319303,
+    "Brier": 0.1803104313215354,
+    "NB p: G-mean vs unweighted": NaN,
+    "NB p: G-mean vs class-weighted": 0.4510456793886548,
+    "NB p: G-mean vs threshold shift": 0.34832828786180736
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "HistGB",
+    "Arm": "unweighted, t = base rate",
+    "ROC-AUC": 0.7506718215851342,
+    "Bal.acc": 0.6794850058781948,
+    "G-mean": 0.6683058130044821,
+    "MCC": 0.35893359979771305,
+    "F1": 0.7933793888805375,
+    "Brier": 0.1803104313215354,
+    "NB p: G-mean vs unweighted": 0.34832828786180736,
+    "NB p: G-mean vs class-weighted": 0.8900796092825687,
+    "NB p: G-mean vs threshold shift": NaN
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "HistGB",
+    "Arm": "class-weighted",
+    "ROC-AUC": 0.7509411159875559,
+    "Bal.acc": 0.6839480488551696,
+    "G-mean": 0.6668221269397991,
+    "MCC": 0.3807604674418254,
+    "F1": 0.8119880212472472,
+    "Brier": 0.18901194945910854,
+    "NB p: G-mean vs unweighted": 0.4510456793886548,
+    "NB p: G-mean vs class-weighted": NaN,
+    "NB p: G-mean vs threshold shift": 0.8900796092825687
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "HistGB",
+    "Arm": "RandomOver",
+    "ROC-AUC": 0.7539673656237125,
+    "Bal.acc": 0.6925283041691709,
+    "G-mean": 0.6716560694272935,
+    "MCC": 0.4073382878132448,
+    "F1": 0.8255442121394637,
+    "Brier": 0.18991744017904072,
+    "NB p: G-mean vs unweighted": 0.3920876592180419,
+    "NB p: G-mean vs class-weighted": 0.735330694842105,
+    "NB p: G-mean vs threshold shift": 0.8374251387635983
+   },
+   {
+    "Dataset": "DHL-614",
+    "Classifier": "HistGB",
+    "Arm": "SMOTE",
+    "ROC-AUC": 0.748687102371313,
+    "Bal.acc": 0.6847895001455374,
+    "G-mean": 0.6659653698027179,
+    "MCC": 0.3844442907968891,
+    "F1": 0.8160446490924208,
+    "Brier": 0.1894554741916761,
+    "NB p: G-mean vs unweighted": 0.5857650960098307,
+    "NB p: G-mean vs class-weighted": 0.9643476637067254,
+    "NB p: G-mean vs threshold shift": 0.9135439769069962
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "LR",
+    "Arm": "unweighted",
+    "ROC-AUC": 0.7815,
+    "Bal.acc": 0.6715873015873016,
+    "G-mean": 0.6406000758212126,
+    "MCC": 0.37447980759584965,
+    "F1": 0.8304235632778313,
+    "Brier": 0.16723566244092355,
+    "NB p: G-mean vs unweighted": NaN,
+    "NB p: G-mean vs class-weighted": 0.0008553306971588778,
+    "NB p: G-mean vs threshold shift": 0.0004706663446027705
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "LR",
+    "Arm": "unweighted, t = base rate",
+    "ROC-AUC": 0.7815,
+    "Bal.acc": 0.7176190476190476,
+    "G-mean": 0.7172256421842262,
+    "MCC": 0.4054422728525836,
+    "F1": 0.7791352148988887,
+    "Brier": 0.16723566244092355,
+    "NB p: G-mean vs unweighted": 0.0004706663446027705,
+    "NB p: G-mean vs class-weighted": 0.8033196307205169,
+    "NB p: G-mean vs threshold shift": NaN
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "LR",
+    "Arm": "class-weighted",
+    "ROC-AUC": 0.781611111111111,
+    "Bal.acc": 0.7161904761904762,
+    "G-mean": 0.7156947117557438,
+    "MCC": 0.40361004258507854,
+    "F1": 0.7804070416396414,
+    "Brier": 0.1899300030038886,
+    "NB p: G-mean vs unweighted": 0.0008553306971588778,
+    "NB p: G-mean vs class-weighted": NaN,
+    "NB p: G-mean vs threshold shift": 0.8033196307205169
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "LR",
+    "Arm": "RandomOver",
+    "ROC-AUC": 0.7735396825396825,
+    "Bal.acc": 0.7026190476190475,
+    "G-mean": 0.7019118307784946,
+    "MCC": 0.3792266203359479,
+    "F1": 0.7753642423417463,
+    "Brier": 0.192232370546577,
+    "NB p: G-mean vs unweighted": 0.009861859522006279,
+    "NB p: G-mean vs class-weighted": 0.21000137941816374,
+    "NB p: G-mean vs threshold shift": 0.1626186588592646
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "LR",
+    "Arm": "SMOTE",
+    "ROC-AUC": 0.775674603174603,
+    "Bal.acc": 0.7046825396825395,
+    "G-mean": 0.703672805426087,
+    "MCC": 0.38447894239166935,
+    "F1": 0.780134827821243,
+    "Brier": 0.19072904940172056,
+    "NB p: G-mean vs unweighted": 0.002380862808860219,
+    "NB p: G-mean vs class-weighted": 0.35439047253031586,
+    "NB p: G-mean vs threshold shift": 0.2872369536264419
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "RF",
+    "Arm": "unweighted",
+    "ROC-AUC": 0.7821309523809524,
+    "Bal.acc": 0.6421428571428571,
+    "G-mean": 0.5755821255240615,
+    "MCC": 0.3561018436670774,
+    "F1": 0.8407157680061125,
+    "Brier": 0.16589263333333332,
+    "NB p: G-mean vs unweighted": NaN,
+    "NB p: G-mean vs class-weighted": 0.06620995208250553,
+    "NB p: G-mean vs threshold shift": 6.242022002190472e-05
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "RF",
+    "Arm": "unweighted, t = base rate",
+    "ROC-AUC": 0.7821309523809524,
+    "Bal.acc": 0.7006349206349206,
+    "G-mean": 0.6987005484615162,
+    "MCC": 0.36934092386261824,
+    "F1": 0.7426396725590761,
+    "Brier": 0.16589263333333332,
+    "NB p: G-mean vs unweighted": 6.242022002190472e-05,
+    "NB p: G-mean vs class-weighted": 9.632905691506837e-06,
+    "NB p: G-mean vs threshold shift": NaN
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "RF",
+    "Arm": "class-weighted",
+    "ROC-AUC": 0.7819166666666667,
+    "Bal.acc": 0.6271428571428571,
+    "G-mean": 0.5426442207497284,
+    "MCC": 0.3385927771939462,
+    "F1": 0.8406921739150085,
+    "Brier": 0.16608353333333334,
+    "NB p: G-mean vs unweighted": 0.06620995208250553,
+    "NB p: G-mean vs class-weighted": NaN,
+    "NB p: G-mean vs threshold shift": 9.632905691506837e-06
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "RF",
+    "Arm": "RandomOver",
+    "ROC-AUC": 0.7817896825396826,
+    "Bal.acc": 0.6725396825396824,
+    "G-mean": 0.6412116804882185,
+    "MCC": 0.3770218224868757,
+    "F1": 0.8314808203634853,
+    "Brier": 0.16794790000000004,
+    "NB p: G-mean vs unweighted": 0.008104896495754094,
+    "NB p: G-mean vs class-weighted": 0.0023447900484351897,
+    "NB p: G-mean vs threshold shift": 0.014841674221956926
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "RF",
+    "Arm": "SMOTE",
+    "ROC-AUC": 0.7790555555555556,
+    "Bal.acc": 0.658888888888889,
+    "G-mean": 0.616754559652843,
+    "MCC": 0.35928472435027714,
+    "F1": 0.8322824209677621,
+    "Brier": 0.16793593333333331,
+    "NB p: G-mean vs unweighted": 0.0761226988678189,
+    "NB p: G-mean vs class-weighted": 0.0038268885250403806,
+    "NB p: G-mean vs threshold shift": 0.003499541020187365
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "HistGB",
+    "Arm": "unweighted",
+    "ROC-AUC": 0.7726825396825397,
+    "Bal.acc": 0.6750793650793651,
+    "G-mean": 0.6426343122787654,
+    "MCC": 0.3851612811132265,
+    "F1": 0.8347516288638593,
+    "Brier": 0.17905987564531836,
+    "NB p: G-mean vs unweighted": NaN,
+    "NB p: G-mean vs class-weighted": 0.09020476764344029,
+    "NB p: G-mean vs threshold shift": 0.009096874420574
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "HistGB",
+    "Arm": "unweighted, t = base rate",
+    "ROC-AUC": 0.7726825396825397,
+    "Bal.acc": 0.6985714285714285,
+    "G-mean": 0.6936987257542314,
+    "MCC": 0.3845797506287633,
+    "F1": 0.8009306732247423,
+    "Brier": 0.17905987564531836,
+    "NB p: G-mean vs unweighted": 0.009096874420574,
+    "NB p: G-mean vs class-weighted": 0.11690238236206127,
+    "NB p: G-mean vs threshold shift": NaN
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "HistGB",
+    "Arm": "class-weighted",
+    "ROC-AUC": 0.7739047619047618,
+    "Bal.acc": 0.6857142857142856,
+    "G-mean": 0.671633142712663,
+    "MCC": 0.3768864511035559,
+    "F1": 0.8153166654498697,
+    "Brier": 0.18234541526257114,
+    "NB p: G-mean vs unweighted": 0.09020476764344029,
+    "NB p: G-mean vs class-weighted": NaN,
+    "NB p: G-mean vs threshold shift": 0.11690238236206127
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "HistGB",
+    "Arm": "RandomOver",
+    "ROC-AUC": 0.7698571428571429,
+    "Bal.acc": 0.6725396825396827,
+    "G-mean": 0.6535192464913595,
+    "MCC": 0.35558523988086893,
+    "F1": 0.8142312117022641,
+    "Brier": 0.18665184206105148,
+    "NB p: G-mean vs unweighted": 0.4964487386349936,
+    "NB p: G-mean vs class-weighted": 0.32899646213039,
+    "NB p: G-mean vs threshold shift": 0.0571824984943349
+   },
+   {
+    "Dataset": "GC-1000",
+    "Classifier": "HistGB",
+    "Arm": "SMOTE",
+    "ROC-AUC": 0.7696111111111111,
+    "Bal.acc": 0.6788095238095238,
+    "G-mean": 0.6523283707729595,
+    "MCC": 0.3832626643284767,
+    "F1": 0.8303421537522233,
+    "Brier": 0.18255634534177054,
+    "NB p: G-mean vs unweighted": 0.49129739826578034,
+    "NB p: G-mean vs class-weighted": 0.31526609631950486,
+    "NB p: G-mean vs threshold shift": 0.008436299145721238
+   }
+  ]
+ },
+ "scorecard": [
+  {
+   "Claim": "C1",
+   "Quantity": "LAR-24K rule mismatches",
+   "Manuscript": "0",
+   "This run": "0",
+   "Tolerance": 0,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C1",
+   "Quantity": "Depth-4 tree acc with LTI",
+   "Manuscript": "0.9998",
+   "This run": "0.9999",
+   "Tolerance": 0.001,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C1",
+   "Quantity": "Depth-4 tree acc without LTI",
+   "Manuscript": "0.958",
+   "This run": "0.960",
+   "Tolerance": 0.005,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C1",
+   "Quantity": "DHL-614 leak inflation (pp)",
+   "Manuscript": "15.5",
+   "This run": "11.7",
+   "Tolerance": 2.5,
+   "Reproduced": "NO"
+  },
+  {
+   "Claim": "C1",
+   "Quantity": "GC-1000 leak inflation (pp)",
+   "Manuscript": "15.1",
+   "This run": "13.8",
+   "Tolerance": 2.5,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C1",
+   "Quantity": "LAR-24K leak inflation (pp)",
+   "Manuscript": "0.3",
+   "This run": "0.2",
+   "Tolerance": 0.5,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C1",
+   "Quantity": "DHL-614 duplicated test rows %",
+   "Manuscript": "45.6",
+   "This run": "38.4",
+   "Tolerance": 3,
+   "Reproduced": "NO"
+  },
+  {
+   "Claim": "C1",
+   "Quantity": "GC-1000 duplicated test rows %",
+   "Manuscript": "46.3",
+   "This run": "41.0",
+   "Tolerance": 3,
+   "Reproduced": "NO"
+  },
+  {
+   "Claim": "C1",
+   "Quantity": "DHL-614 best 1-rule accuracy",
+   "Manuscript": "0.8094",
+   "This run": "0.8094",
+   "Tolerance": 0.002,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C1",
+   "Quantity": "GC-1000 best 1-rule accuracy",
+   "Manuscript": "0.710",
+   "This run": "0.717",
+   "Tolerance": 0.002,
+   "Reproduced": "NO"
+  },
+  {
+   "Claim": "C1",
+   "Quantity": "Transfer AUC (position-aligned)",
+   "Manuscript": "0.497",
+   "This run": "0.492",
+   "Tolerance": 0.05,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C2",
+   "Quantity": "D5 flag rate at pi=0.50",
+   "Manuscript": "1.00",
+   "This run": "1.00",
+   "Tolerance": 0.02,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C2",
+   "Quantity": "D5 false-positive rate at pi=0.70",
+   "Manuscript": "0.000",
+   "This run": "0.000",
+   "Tolerance": 0.01,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C3",
+   "Quantity": "DHL-614 best ROC-AUC",
+   "Manuscript": "0.773",
+   "This run": "0.771",
+   "Tolerance": 0.015,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C3",
+   "Quantity": "GC-1000 best ROC-AUC",
+   "Manuscript": "0.791",
+   "This run": "0.791",
+   "Tolerance": 0.015,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C3",
+   "Quantity": "LAR-24K best ROC-AUC",
+   "Manuscript": "0.9999",
+   "This run": "0.9998",
+   "Tolerance": 0.001,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C3",
+   "Quantity": "Nemenyi CD (k=13, N=15)",
+   "Manuscript": "4.71",
+   "This run": "4.71",
+   "Tolerance": 0.02,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C4",
+   "Quantity": "Resampling: significant wins",
+   "Manuscript": "0",
+   "This run": "0",
+   "Tolerance": 0,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C4",
+   "Quantity": "Resampling: significant losses",
+   "Manuscript": "29",
+   "This run": "28",
+   "Tolerance": 8,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C4",
+   "Quantity": "Resampling pooled dAUC (pp)",
+   "Manuscript": "-0.67",
+   "This run": "-1.30",
+   "Tolerance": 0.35,
+   "Reproduced": "NO"
+  },
+  {
+   "Claim": "C4",
+   "Quantity": "NearMiss mean dAUC (pp)",
+   "Manuscript": "-2.82",
+   "This run": "-5.66",
+   "Tolerance": 1.0,
+   "Reproduced": "NO"
+  },
+  {
+   "Claim": "C4",
+   "Quantity": "Platt Brier change %, LAR-24K HistGB",
+   "Manuscript": "-27.5",
+   "This run": "-21.3",
+   "Tolerance": 8,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C4",
+   "Quantity": "Platt Brier change %, GC-1000 HistGB",
+   "Manuscript": "-7.6",
+   "This run": "-6.2",
+   "Tolerance": 3,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C4",
+   "Quantity": "Platt Brier change %, DHL-614 HistGB",
+   "Manuscript": "-10.6",
+   "This run": "-11.0",
+   "Tolerance": 3,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C4",
+   "Quantity": "Cost per applicant, default t=0.5",
+   "Manuscript": "1.031",
+   "This run": "1.031",
+   "Tolerance": 0.08,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C4",
+   "Quantity": "Cost per applicant, nested t*",
+   "Manuscript": "0.561",
+   "This run": "0.565",
+   "Tolerance": 0.04,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C4",
+   "Quantity": "Nested cost reduction %",
+   "Manuscript": "45.6",
+   "This run": "45.2",
+   "Tolerance": 4,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C4",
+   "Quantity": "Mean nested threshold",
+   "Manuscript": "0.81",
+   "This run": "0.82",
+   "Tolerance": 0.04,
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C3",
+   "Quantity": "DHL-614: best vs runner-up NOT significant (NB)",
+   "Manuscript": "True",
+   "This run": "True",
+   "Tolerance": "",
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C3",
+   "Quantity": "GC-1000: best vs runner-up NOT significant (NB)",
+   "Manuscript": "True",
+   "This run": "True",
+   "Tolerance": "",
+   "Reproduced": "YES"
+  },
+  {
+   "Claim": "C3",
+   "Quantity": "LAR-24K: best vs runner-up NOT significant (NB)",
+   "Manuscript": "True",
+   "This run": "True",
+   "Tolerance": "",
+   "Reproduced": "YES"
+  }
+ ],
+ "env": {
+  "python": "3.13.16",
+  "sklearn": "1.6.1",
+  "numpy": "2.1.3",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "quick": false,
+  "seed": 42
+ }
+}

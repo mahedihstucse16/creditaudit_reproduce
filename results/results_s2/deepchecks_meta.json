@@ -1,0 +1,28 @@
+{
+ "deepchecks": "0.19.1",
+ "numpy": "2.4.6",
+ "numpy_aliases_restored": [
+  "Inf",
+  "NaN",
+  "NINF",
+  "PINF",
+  "infty",
+  "float_",
+  "complex_",
+  "bool8",
+  "object0",
+  "int0",
+  "unicode_",
+  "string_"
+ ],
+ "python": "3.13.18",
+ "reps": 20,
+ "datasets": [
+  "DHL-614",
+  "GC-1000",
+  "LAR-24K",
+  "WDBC-569"
+ ],
+ "sklearn": "1.6.1",
+ "imblearn": "0.14.2"
+}
